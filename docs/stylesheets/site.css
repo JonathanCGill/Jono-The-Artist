@@ -546,7 +546,8 @@ body {
   letter-spacing: -0.035em;
 }
 
-/* ── Series 3D view (optional, front matter view3d) ── */
+/* ── 3D view: partials/view3d.html on the series and model pages,
+   and a raw iframe on the story and Hill Town pages ── */
 .m-3d {
   padding: clamp(40px, 6vw, 80px) 0 0;
 }
@@ -567,6 +568,14 @@ body {
   width: 100%;
   height: 1000px;
   border: 0;
+}
+.m-page .m-3d__frame {
+  height: 1000px;
+  border: 0;
+}
+.m-3d__more {
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: clamp(40px, 6vw, 80px);
 }
 
 /* ── Full-screen viewer ── */

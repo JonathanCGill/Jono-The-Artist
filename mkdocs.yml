@@ -44,6 +44,7 @@ nav:
     - Parareal: series/parareal.md
     - Watercolour: series/watercolour.md
     - Aeromechanica: series/aeromechanica.md
+    - Aeromechanica in 3D: aeromechanica/index.md
   - Hill Town:
       - Hilltown/index.md
       - History: Hilltown/history.md
