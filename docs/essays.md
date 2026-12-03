@@ -2,9 +2,9 @@
 template: headed.html
 name: "Essays"
 kicker: "Jonathan Gill"
-standfirst: "On governance, technology, trust, AI and the commons."
+standfirst: "On governance, technology, trust, AI, the commons and faith."
 description: >-
-  Personal essays by Jonathan Gill on governance, technology, trust, AI and the commons.
+  Personal essays by Jonathan Gill on governance, technology, trust, AI, the commons and faith.
 ---
 
 <div class="essays-intro" markdown>
@@ -14,6 +14,20 @@ Personal essays, written to express my own opinions on things of concern or inte
 </div>
 
 <div class="essay-list" markdown>
+
+<div class="essay-card" markdown>
+
+<div class="essay-card-content" markdown>
+
+### [The Word, Free Will and the Destiny of Humanity](essays/the-word-free-will-and-the-destiny-of-humanity.md)
+
+Jonathan Gill, December 2026
+
+A personal theological interpretation of the Word, free will and Revelation, and why I read God's purpose as fixed but the path towards it as open.
+
+</div>
+
+</div>
 
 <div class="essay-card" markdown>
 
