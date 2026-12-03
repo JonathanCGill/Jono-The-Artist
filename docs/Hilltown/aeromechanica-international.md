@@ -60,3 +60,9 @@ The railway was extended to the terminal, and Hill Town finally had a reason to 
 The Chocolatus was built here, in the Aeromechanica Aircraft factory beside the runway. It is in the [Aeromechanica series](../series/aeromechanica.md): [Avis Aeromechanica Chocolatus](../series/aeromechanica.md), the [Chocolatus Airframe Cutaway](../series/aeromechanica.md) and [Chocolatus Cockpit](../series/aeromechanica.md), and [Aeromechanica Chocolatus Evolution](../series/aeromechanica.md), four panels dated 1972, 1976, 1985 and 2026.
 
 The flagship, [Aeromechanica Musculus](../series/aeromechanica.md), was built here too. The painting shows the cocoa-powered double-decker away from home, climbing out of Ringway, Manchester, at night.
+
+## 3D view
+
+<iframe class="m-3d__frame" src="/aeromechanica/aeromechanica-3d.html" title="Aeromechanica Chocolatus 3D massing model" loading="lazy"></iframe>
+
+[Open the 3D view on its own page](../aeromechanica/index.md)
