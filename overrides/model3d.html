@@ -1,0 +1,36 @@
+{#-
+  3D model page: the Modernist head (kicker, giant title, standfirst), the
+  model in the "3D view" section, and ruled "more" links back into the site.
+  Front matter: name (the page's one <h1>), kicker, standfirst, view3d
+  ({ src, title }) and more (a list of { label, name, url }).
+-#}
+{% extends "main.html" %}
+
+{% block site_nav %}{% endblock %}
+
+{% block container %}
+{%- set m = page.meta -%}
+{%- set w = m.name.split() | map('length') | max -%}
+<div class="jono m">
+  <section class="m-head">
+    <div class="m-head__title{% if w > 8 %} m-head__title--long{% endif %}" style="--chars: {{ w }}">
+      <span class="m-kicker">{{ m.kicker }}</span>
+      <h1 class="m-display">{{ m.name }}</h1>
+    </div>
+    <p class="m-lead">{{ m.standfirst }}</p>
+  </section>
+
+  {% set v = m.view3d %}{% include "partials/view3d.html" %}
+
+  <nav class="m-wrap m-3d__more" aria-label="More">
+    <div class="m-cells">
+      {%- for c in m.more %}
+      <a class="m-more__cell" href="{{ c.url }}">
+        <span class="m-more__label">{{ c.label }}</span>
+        <span class="m-more__name">{{ c.name }} →</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </nav>
+</div>
+{% endblock %}

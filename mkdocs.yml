@@ -44,12 +44,13 @@ nav:
     - Parareal: series/parareal.md
     - Watercolour: series/watercolour.md
     - Aeromechanica: series/aeromechanica.md
+    - Aeromechanica in 3D: aeromechanica/index.md
   - Hill Town:
       - Hilltown/index.md
       - History: Hilltown/history.md
       - The Ordnance Map: Hilltown/map.md
       - Explore the map: Hilltown/explore.md
-      - Aeromechanica International: Hilltown/aeromechanica-international.md
+      - Hill Town International Airport: Hilltown/aeromechanica-international.md
   - Collection: collection.md
   - Stories:
     - stories/index.md
@@ -66,6 +67,7 @@ nav:
     - The Villages: stories/The Villages/index.md
   - Essays:
     - essays.md
+    - The Word, Free Will and the Destiny of Humanity: essays/the-word-free-will-and-the-destiny-of-humanity.md
     - Painting with a Critic: essays/painting-with-a-critic.md
     - The Architecture of Trust: essays/the-architecture-of-trust.md
     - The Tragedy of the Commons: essays/tragedy-of-the-commons.md

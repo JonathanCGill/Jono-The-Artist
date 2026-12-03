@@ -34,7 +34,7 @@ description: "Hill Town, a fictional walled hill town on the Shropshire plain, p
     <span class="m-more__line">The interactive map. Search it, tap places, switch layers and measure the walk.</span>
   </a>
   <a class="m-more__cell" href="/Hilltown/aeromechanica-international/">
-    <span class="m-more__name">Aeromechanica International →</span>
+    <span class="m-more__name">Hill Town International Airport →</span>
     <span class="m-more__line">The airport, its story and its pilot charts.</span>
   </a>
 </nav>

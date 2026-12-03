@@ -172,4 +172,10 @@ So the company history is the cover story and the album is the truth. Behind the
 
 </div>
 
+## 3D view
+
+<iframe class="m-3d__frame" src="/aeromechanica/aeromechanica-3d.html" title="Aeromechanica Chocolatus 3D massing model" loading="lazy"></iframe>
+
+[Open the 3D view on its own page](../../aeromechanica/index.md)
+
 </div>
