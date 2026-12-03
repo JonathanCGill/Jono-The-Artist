@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeromechanica 3D View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700&family=Saira:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a drafting sheet from the Aeromechanica PLC drawing office, plain and exact
+IDEA: the third sheet in Jono's set, a perspective plate with the same title block
+PICTURE: a rotatable massing model of Choc"H"olatus V2.40 built from sheets 1 and 2
+COLOUR and TYPE: white paper, black ink, crimson title-block frame, autumn orange accent; Saira Condensed caps like the hand lettering
+LAYOUT: model first and large, controls under it, spec block in a crimson frame
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141116);--ink:light-dark(#1d1a1f,#ece6ee);--mute:light-dark(#5d5760,#a79fab);--line:light-dark(#d9d3dc,#3a333f);--crim:light-dark(#b3124e,#e0457f);--org:#e0953a;--panel:light-dark(#ffffff,#1d1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Saira Condensed",sans-serif;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1 span{font-weight:400;color:var(--mute)}
+.sub{margin:6px 0 0;color:var(--mute);font-size:16px}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;height:clamp(340px,62vh,640px);margin-top:16px;border:1px solid var(--line);background:var(--panel);touch-action:none}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;padding:20px;text-align:center}
+.hint{position:absolute;left:10px;bottom:8px;font-size:13px;color:var(--mute);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:16px;align-items:flex-end}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp>b{font:600 15px "Saira Condensed",sans-serif;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--ink)}
+.seg button{font:600 16px "Saira Condensed",sans-serif;min-height:44px;padding:0 14px;border:0;border-right:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--crim);outline-offset:2px}
+input[type=range]{width:180px;height:44px;accent-color:var(--crim)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.tb{border:3px solid var(--crim);padding:16px 18px}
+.tb h2{font:700 30px/1.05 "Saira Condensed",sans-serif;margin:0}
+.tb h2 small{display:block;font-weight:400;font-size:22px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.notes h3{font:600 22px "Saira Condensed",sans-serif;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px}.notes li{margin-bottom:6px}
+.foot{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.seg button{padding:0 10px;font-size:15px}.ctl{gap:12px 18px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Aeromechanica Choc"H"olatus V2.40 <span>· perspective</span></h1>
+<p class="sub">Massing model built from Plan View Sheet 1 (top) and Sheet 2 (front/back), plus the side pencil study. Measures in metres.</p>
+
+<div class="fig" id="fig"><div class="msg" id="msg">Loading 3D viewer…</div><div class="hint">Drag to orbit · pinch or scroll to zoom</div></div>
+
+<div class="ctl">
+ <div class="grp"><b>View</b><div class="seg" id="views">
+  <button data-v="q" aria-pressed="true">3/4</button><button data-v="top" aria-pressed="false">Top</button><button data-v="front" aria-pressed="false">Front</button><button data-v="side" aria-pressed="false">Side</button><button data-v="low" aria-pressed="false">Ground</button></div></div>
+ <div class="grp"><b>Retrices</b><div class="seg" id="tail">
+  <button data-t="low" aria-pressed="true">Chilling</button><button data-t="high" aria-pressed="false">Preening</button></div></div>
+ <div class="grp"><b>Livery</b><div class="seg" id="liv">
+  <button data-l="autumn" aria-pressed="true">Autumn</button><button data-l="spring" aria-pressed="false">Spring</button></div></div>
+ <div class="grp"><b>Feather droop <span id="dv">18°</span></b><input type="range" id="droop" min="0" max="40" value="18" aria-label="Feather droop in degrees"></div>
+</div>
+
+<div class="grid">
+ <div class="tb">
+  <h2>AEROMECHANICA<small>Choc"H"olatus V2.40 · scale model 1:144</small></h2>
+  <table>
+   <tr><td>Length overall (fuselage + retrices)</td><td>53.28 m</td></tr>
+   <tr><td>Fuselage / cabin length</td><td>41.76 m</td></tr>
+   <tr><td>Cabin width</td><td>11.09 m</td></tr>
+   <tr><td>Fuselage height</td><td>11.52 m</td></tr>
+   <tr><td>Retrices</td><td>11.52 m</td></tr>
+   <tr><td>Wingspan (Rev A, full)</td><td>120.96 m</td></tr>
+   <tr><td>Half span: brachium / antebrachium / manus</td><td>18.58 / 12.67 / 23.68 m</td></tr>
+   <tr><td>Height on land, chilling to preening</td><td>15.98 – 18.72 m</td></tr>
+   <tr><td>Passengers / crew</td><td>78 / 2 + 2</td></tr>
+  </table>
+ </div>
+ <div class="notes">
+  <h3>What is measured and what is estimated</h3>
+  <ul>
+   <li><b>Taken from the sheets:</b> fuselage length, width and height, the three wing segment lengths, retrix length, overall heights, and the 120.96 m Rev A span (not the 207.4 m first figure).</li>
+   <li><b>Read off the drawings by proportion:</b> wing root about 11 m aft of the nose, elbow swept forward about 4 m, primaries swept back to the tip, arm feathers about 10–11 m long, retrix fan spread about ±45°.</li>
+   <li><b>Simplified:</b> asphalt gear only (3 × 2 bogies), the fuselage is a smooth body of revolution, and feathers are flat blades. The grey figure by the nose is 1.8 m tall, for scale.</li>
+   <li>Use the Front, Top and Side views to compare with the sheets. Wherever they disagree, the drawing wins and the estimates above are what to adjust.</li>
+  </ul>
+ </div>
+</div>
+<p class="foot">Based on drawings © Aeromechanica PLC 2026, Jono. Serials AMC 001Y282026 and AMC 002X47B212026.</p>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const fig=document.getElementById('fig'),msg=document.getElementById('msg');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='The 3D library could not load. Check your connection and reload.';}
+else{
+msg.remove();
+const T=THREE,D=Math.PI/180;
+// ---- dimensions (m) ----
+const FL=41.76,FW=11.09,FH=11.52,GEAR=3.4,CY=GEAR+FH/2,WY=CY+FH/2-0.6,TAIL=11.52;
+const zN=FL/2; // nose z
+const fy=(z)=>zN-z; // helper unused
+// ---- renderer ----
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+fig.prepend(R.domElement);
+const S=new T.Scene();
+const cam=new T.PerspectiveCamera(35,1,1,3000);
+const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.target.set(0,8,0);ctl.maxPolarAngle=Math.PI*0.499;ctl.minDistance=20;ctl.maxDistance=600;
+S.add(new T.HemisphereLight(0xffffff,0x8a7a70,0.85));
+const sun=new T.DirectionalLight(0xffffff,0.85);sun.position.set(70,130,90);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:10,far:400});S.add(sun);
+const ground=new T.Mesh(new T.PlaneGeometry(600,600),new T.ShadowMaterial({opacity:0.18}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+const grid=new T.GridHelper(200,20,0x999999,0xcccccc);grid.material.transparent=true;grid.material.opacity=0.35;S.add(grid);
+
+// ---- palettes ----
+const PAL={
+ autumn:{body:'#f1ebe1',flank:'#e0953a',ring:'#3b2a20',win:'#1f9bb0',bone:'#efe6d8',boneD:'#6b4a33',r1:'#8c5a9c',r2:'#e0953a',r3:'#f3ede4',p1:'#f0dde6',p2:'#c8507a',t1:'#8e5c9a',t2:'#c995c9'},
+ spring:{body:'#e3d2e4',flank:'#8a4d8f',ring:'#2c1f30',win:'#2a8fc0',bone:'#f2eef0',boneD:'#7a4f6e',r1:'#b02a62',r2:'#d98bb2',r3:'#e8cfe0',p1:'#ecc6da',p2:'#b8245e',t1:'#7d3f85',t2:'#d6a2d2'}};
+const M={};
+const mk=(k,o={})=>M[k]=new T.MeshStandardMaterial(Object.assign({roughness:0.75,metalness:0.02,side:T.DoubleSide},o));
+['bone','boneD','r1','r2','r3','p1','p2','t1','t2'].forEach(k=>mk(k));
+M.r2.polygonOffset=true;M.r2.polygonOffsetFactor=-1;M.r3.polygonOffset=true;M.r3.polygonOffsetFactor=-2;M.p2.polygonOffset=true;M.p2.polygonOffsetFactor=-1;
+mk('red',{color:'#e0242f'});mk('eye',{color:'#ffffff'});mk('tyre',{color:'#222'});mk('leg',{color:'#9a9a9a',metalness:0.4,roughness:0.4});mk('man',{color:'#777'});
+// fuselage texture
+const cv=document.createElement('canvas');cv.width=1024;cv.height=1024;const tex=new T.CanvasTexture(cv);tex.anisotropy=4;
+mk('body',{map:tex,roughness:0.6});
+function paintBody(p){
+ const c=cv.getContext('2d'),W=1024,H=1024;
+ c.fillStyle=p.body;c.fillRect(0,0,W,H);
+ c.fillStyle=p.flank;[[0.16,0.33],[0.67,0.84]].forEach(([a,b])=>c.fillRect(a*W,0,(b-a)*W,H));
+ c.strokeStyle=p.ring;c.globalAlpha=0.55;c.lineWidth=3;
+ for(let v=0.05;v<0.98;v+=0.045){const y=(1-v)*H;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+ c.globalAlpha=1;c.fillStyle=p.win;
+ for(let v=0.38;v<0.86;v+=0.026){const y=(1-v)*H;[0.3,0.7].forEach(u=>c.fillRect(u*W-7,y-12,14,22));}
+ c.fillRect(0.36*W,(1-0.935)*H,0.28*W,22); // cockpit band
+ tex.needsUpdate=true;
+}
+function livery(k){const p=PAL[k];paintBody(p);for(const n in p)if(M[n]&&n!=='body')M[n].color.set(p[n]);}
+
+const air=new T.Group();S.add(air);
+const add=(m,par=air)=>{m.castShadow=true;m.receiveShadow=true;par.add(m);return m;};
+// ---- fuselage: body of revolution ----
+const prof=[];const N=80;
+for(let i=0;i<=N;i++){const t=i/N;let r;
+ if(t<0.42){const u=t/0.42;r=1-(1-u)*(1-u);} else if(t<0.86)r=1; else{const u=(t-0.86)/0.14;r=Math.sqrt(Math.max(0,1-u*u));}
+ prof.push(new T.Vector2(Math.max(r,0.001)*FH/2,t*FL));}
+const fg=new T.LatheGeometry(prof,64);fg.rotateX(Math.PI/2);fg.translate(0,0,-FL/2);
+const fus=add(new T.Mesh(fg,M.body));fus.scale.x=FW/FH;fus.position.y=CY;
+
+// ---- path helpers ----
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+function along(pts,s){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=pts[i].distanceTo(pts[i-1]);seg.push(d);L+=d;}
+ let t=s*L;for(let i=0;i<seg.length;i++){if(t<=seg[i]||i===seg.length-1)return pts[i].clone().lerp(pts[i+1],Math.min(1,t/seg[i]));t-=seg[i];}}
+// feather blade: length along -z, flat; red mark near tip
+function blade(L,W,mat,mark=true){
+ const s=new T.Shape();s.moveTo(0,0);s.quadraticCurveTo(W*0.75,L*0.35,W*0.18,L*0.97);s.lineTo(0,L);s.lineTo(-W*0.18,L*0.97);s.quadraticCurveTo(-W*0.75,L*0.35,0,0);
+ const g=new T.ShapeGeometry(s,10);g.rotateX(-Math.PI/2);
+ const grp=new T.Group();const m=new T.Mesh(g,mat);m.castShadow=true;grp.add(m);
+ const sh=new T.Mesh(new T.BoxGeometry(0.12,0.12,L*0.9),M.boneD);sh.position.set(0,0.06,-L*0.45);grp.add(sh);
+ if(mark){const r=new T.Mesh(new T.BoxGeometry(0.7,0.08,0.7),M.red);r.position.set(0,0.08,-L*0.78);grp.add(r);}
+ return grp;}
+const piv=(pos,yaw,pitch,child,par)=>{const p=new T.Object3D();p.rotation.order='YXZ';p.position.copy(pos);p.rotation.y=yaw;p.rotation.x=pitch;p.add(child);p.userData={pitch0:pitch};par.add(p);return p;};
+
+// ---- right wing (mirrored for left) ----
+const wing=new T.Group();
+const root=V(FW/2-0.8,WY,9.6),elbow=V(23.9,WY+0.5,13.6),wrist=V(36.7,WY+0.8,9.9),mend=V(44.4,WY+1.0,8.8);
+const bonePts=[root,elbow,wrist,mend];
+const curve=new T.CatmullRomCurve3(bonePts,false,'centripetal');
+add(new T.Mesh(new T.TubeGeometry(curve,80,0.9,12),M.boneD),wing);
+for(let i=0;i<=46;i++){const p=curve.getPointAt(i/46);const k=add(new T.Mesh(new T.SphereGeometry(i/46>0.8?0.85:1.15,14,10),M.bone),wing);k.position.copy(p);k.scale.set(1,0.9,1.25);}
+[[elbow,1.7],[wrist,1.15]].forEach(([p,r])=>{const e=add(new T.Mesh(new T.SphereGeometry(r,20,14),M.eye),wing);e.position.copy(p);const c=add(new T.Mesh(new T.SphereGeometry(r*0.62,16,12),M.red),wing);c.position.copy(p).add(V(0,0.5,0.6));});
+const armF=[],priF=[];
+const arm=[root,elbow,wrist];
+[[26,M.r1,10.2,1.4,-0.25],[26,M.r2,8.0,1.0,-0.05],[24,M.r3,5.6,0.6,0.15]].forEach(([n,mat,L0,dL,dy],row)=>{
+ for(let i=0;i<n;i++){const s=(i+0.5)/n;const b=along(arm,s);b.y+=dy;b.z-=0.4;
+  const yaw=-s*s*12*D+(1-s)*3*D;
+  armF.push(piv(b,yaw,0,blade(L0+dL*s,2.6,mat,row<2),wing));}});
+// primaries: bases along manus, tips fanned to the wingtip
+const NP=10;
+for(let i=0;i<NP;i++){const s=i/(NP-1);
+ const b=along([V(wrist.x-1.5,wrist.y,wrist.z),wrist,mend],s);b.y-=0.2;
+ const tip=V(44+s*16.48,0,-2.5+s*4.4);
+ const dx=tip.x-b.x,dz=tip.z-b.z,L=Math.hypot(dx,dz);
+ priF.push(piv(b,Math.atan2(-dx,-dz),0,blade(L,3.1,i%2?M.p2:M.p1),wing));}
+air.add(wing);
+armF.forEach(p=>p.userData.k='a');priF.forEach(p=>p.userData.k='p');
+const wingL=wing.clone();wingL.scale.x=-1;air.add(wingL);
+armF.length=0;priF.length=0;air.traverse(o=>{if(o.userData.k==='a')armF.push(o);else if(o.userData.k==='p')priF.push(o);});
+
+// ---- retrices ----
+const tail=new T.Group();tail.position.set(0,CY+1.4,-FL/2+0.3);air.add(tail);
+const NT=13;
+for(let i=0;i<NT;i++){const a=(i/(NT-1)-0.5)*90*D;const L=TAIL*(1-0.12*Math.abs(a)/(45*D));
+ piv(V(0,0.04*i,0),a,0,blade(L,2.8,i%2?M.t2:M.t1),tail);}
+const knob=add(new T.Mesh(new T.SphereGeometry(0.9,14,10),M.red));knob.position.copy(tail.position);
+
+// ---- gear (asphalt variant) ----
+[zN-8,-3].forEach(z=>[-3.6,0,3.6].forEach(x=>{
+ const top=CY-(FH/2)*Math.sqrt(Math.max(0,1-(x/(FW/2))**2))+0.6;
+ const leg=add(new T.Mesh(new T.CylinderGeometry(0.28,0.28,top-0.9,8),M.leg));leg.position.set(x,(top+0.9)/2,z);
+ [-0.45,0.45].forEach(o=>{const w=add(new T.Mesh(new T.CylinderGeometry(0.9,0.9,0.6,18),M.tyre));w.rotation.z=Math.PI/2;w.position.set(x+o,0.9,z);});}));
+// ---- 1.8 m person for scale ----
+const man=new T.Group();const bd=new T.Mesh(new T.CylinderGeometry(0.22,0.25,1.5,10),M.man);bd.position.y=0.75;const hd=new T.Mesh(new T.SphereGeometry(0.15,10,8),M.man);hd.position.y=1.65;
+[bd,hd].forEach(m=>{m.castShadow=true;man.add(m);});man.position.set(9,0,zN+4);S.add(man);
+
+// ---- state ----
+let droop=18*D,tailT=-6*D,tailNow=-6*D;
+function setDroop(){armF.forEach(p=>p.rotation.x=-droop);priF.forEach(p=>p.rotation.x=-droop*0.35);}
+livery('autumn');setDroop();
+
+// ---- views ----
+const VIEWS={q:[[95,48,115],[0,8,0]],top:[[0,260,0.1],[0,0,0]],front:[[0,10,250],[0,10,0]],side:[[250,10,0],[0,10,0]],low:[[38,3,70],[0,10,0]]};
+let anim=null;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(k){const [p,t]=VIEWS[k];const P=V(...p),Tg=V(...t);
+ if(still){cam.position.copy(P);ctl.target.copy(Tg);return;}
+ anim={p0:cam.position.clone(),t0:ctl.target.clone(),P,Tg,s:performance.now()};}
+cam.position.set(...VIEWS.q[0]);
+const seg=(id,attr,fn)=>{const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr]);});};
+seg('views','v',go);
+seg('tail','t',v=>{tailT=(v==='high'?55:-6)*D;if(still)tailNow=tailT;});
+seg('liv','l',livery);
+const dr=document.getElementById('droop'),dv=document.getElementById('dv');
+dr.addEventListener('input',()=>{droop=dr.value*D;dv.textContent=dr.value+'°';setDroop();});
+
+// ---- size + loop ----
+function size(){const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(fig);size();
+function loop(now){
+ if(anim){let u=Math.min(1,(now-anim.s)/900);u=u<0.5?2*u*u:1-((-2*u+2)**2)/2;
+  cam.position.lerpVectors(anim.p0,anim.P,u);ctl.target.lerpVectors(anim.t0,anim.Tg,u);if(u>=1)anim=null;}
+ tailNow+=(tailT-tailNow)*0.08;tail.rotation.x=tailNow;
+ ctl.update();R.render(S,cam);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
