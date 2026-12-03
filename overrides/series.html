@@ -3,7 +3,9 @@
   src, w, h, alt, meta, note, story) and are rendered as a ruled grid. Each
   work opens the full-screen viewer (javascripts/viewer.js), which reads the
   same list from the JSON block at the foot of the page. An optional
-  see_also ({ name, url }) adds a link after the blurb.
+  see_also ({ name, url }) adds a link after the blurb, and an optional
+  view3d ({ src, title }) adds a "3D view" section that embeds src in an
+  iframe below the works, with a link to open it in its own tab.
 -#}
 {% extends "main.html" %}
 
@@ -38,6 +40,18 @@
       </div>
     </div>
   </section>
+
+  {%- if m.view3d %}
+  <section class="m-rule m-3d" aria-labelledby="m-3d-title">
+    <div class="m-wrap">
+      <div class="m-3d__head">
+        <h2 class="m-h2" id="m-3d-title">3D view</h2>
+        <a class="m-3d__open" href="{{ m.view3d.src }}" target="_blank" rel="noopener">Open in its own tab →</a>
+      </div>
+      <iframe class="m-3d__frame" src="{{ m.view3d.src }}" title="{{ m.view3d.title }}" loading="lazy"></iframe>
+    </div>
+  </section>
+  {%- endif %}
 
   <section class="m-next" aria-label="Next series">
     <span class="m-next__label">Next series</span>
