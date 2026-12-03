@@ -191,7 +191,7 @@ description: >-
   </div>
   <div class="jono-catalog__group">
     <p class="jono-sublabel">Hill Town: acrylics on canvas</p>
-    <p class="jono-catalog__grouplead">Hill Town, a walled hill town on the Shropshire plain, home of Aeromechanica International. Two views of the same hill, 130 years apart.</p>
+    <p class="jono-catalog__grouplead">Hill Town, a walled hill town on the Shropshire plain, home of Hill Town International Airport. Two views of the same hill, 130 years apart.</p>
     <table class="jono-cat-table">
       <thead><tr><th>Ref</th><th>Title</th><th>Medium</th><th>Support</th><th>Size</th><th>Year</th></tr></thead>
       <tbody>

@@ -3,7 +3,7 @@ template: hilltown.html
 name: "History"
 kicker: "Hill Town · History"
 standfirst: "A short and mostly accurate history of Hill Town, from the plague wall of 1348 to the next flood in 2052."
-description: "A short and mostly accurate history of Hill Town, from the Black Death wall of 1348 to the floods, the Dutch, railway time and Aeromechanica International."
+description: "A short and mostly accurate history of Hill Town, from the Black Death wall of 1348 to the floods, the Dutch, railway time and Hill Town International Airport."
 ---
 
 ## 1348: up the hill, and a very big hole
@@ -104,7 +104,7 @@ After the 1968 flood, the farmland around the old aerodrome was going cheap. Aer
 
 The terminal was built with a woven roof shaped like a bird's nest. The ducks moved in before the passengers did, and still regard it as theirs.
 
-It was only meant to serve the factory. Then one foggy night a flight from Amsterdam was diverted in, and the town decided that one international arrival made it an international airport. Van der Molen would have approved. Aeromechanica International has been the name ever since.
+It was only meant to serve the factory. Then one foggy night a flight from Amsterdam was diverted in, and the town decided that one international arrival made it an international airport. Van der Molen would have approved. Hill Town International Airport (ICAO: HTIA) has been the name ever since.
 
 The airport brought new rules. Aircraft may not fly over Hill Town below 4,000 feet, officially for safety and unofficially because a plane's shadow across the hill makes the sundial show the wrong time. Every go-around turns north, away from the town. The crash probability lines were drawn round the runway, and the wind turbines were moved out of the way.
 

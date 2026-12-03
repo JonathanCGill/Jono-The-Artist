@@ -3,7 +3,7 @@ template: hilltown.html
 name: "The Ordnance Map"
 kicker: "Hill Town · Map"
 standfirst: "The A2 map of the hill, the quarry, the flood plain and the airport, and the two ink sketches it grew from."
-description: "The Ordnance-style map of Hill Town: the walled hill, Moletown quarry, the flood plain and Aeromechanica International, with detail crops, the ink sketches it grew from and an A2 print file."
+description: "The Ordnance-style map of Hill Town: the walled hill, Moletown quarry, the flood plain and Hill Town International Airport, with detail crops, the ink sketches it grew from and an A2 print file."
 ---
 
 [![Ordnance-style map of Hill Town, showing the walled hill, Moletown quarry and the airport](maps/hilltown-ordnance-map.jpg){ width="2800" height="1979" }](maps/hilltown-ordnance-map-a2.pdf)
@@ -25,8 +25,8 @@ description: "The Ordnance-style map of Hill Town: the walled hill, Moletown qua
 </figure>
 
 <figure markdown>
-![Map detail of Aeromechanica International airport, with the runway, the Aeromechanica Aircraft factory and the rail station](maps/detail-airport.jpg){ loading=lazy width="1600" height="1088" }
-<figcaption>Aeromechanica International: the runway, the Aeromechanica Aircraft factory and the rail station.</figcaption>
+![Map detail of Hill Town International Airport, with the runway, the Aeromechanica Aircraft factory and the rail station](maps/detail-airport.jpg){ loading=lazy width="1600" height="1088" }
+<figcaption>Hill Town International Airport: the runway, the Aeromechanica Aircraft factory and the rail station.</figcaption>
 </figure>
 
 </div>
