@@ -9,5 +9,5 @@ view3d: { src: "/aeromechanica/aeromechanica-3d.html", title: "Aeromechanica Cho
 more:
   - { label: "The series", name: "Aeromechanica", url: "/series/aeromechanica/" }
   - { label: "The story", name: "Aeromechanica", url: "/stories/Aeromechanica/" }
-  - { label: "Where it was built", name: "Hill Town International Airport", url: "/Hilltown/aeromechanica-international/" }
+  - { label: "Where it was built", name: "Hill Town International Airport", url: "/Hilltown/htia/" }
 ---
