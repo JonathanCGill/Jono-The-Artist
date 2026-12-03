@@ -66,7 +66,7 @@ add("airport","Hill Town International Airport (HTIA)","airport",320,128,"Intern
 add("terminal","Bird's Nest Terminal","airport",*rot(340,200),"Passenger terminal with a woven bird's-nest roof.",1.8)
 add("tower","Control Tower","airport",*ctl,"Air traffic control tower.",2.2)
 add("parking","Terminal Car Park","parking",383,279,"Car park outside the airport fence, next to the terminal access road.",2.2)
-add("factory","Factory","industry",169,353,"Large works with a sawtooth roof and two chimneys. Its own taxiway leads to the airport apron.",1.2,"works")
+add("factory","Aeromechanica Aircraft","industry",169,353,"The aircraft factory, where the Chocolatus was built. Large works with a sawtooth roof and two chimneys. Its own taxiway leads to the airport apron.",1.2,"factory works")
 add("substation","Electricity Substation","industry",515,384,"Takes power from the Turbine Fields and feeds the factory and Hilltown.",2.0)
 add("turbines","Turbine Fields","nature",820,300,"Wind farm, kept clear of the runway approach and its crash probability zones.",0.8,"wind farm")
 add("moletown","Moletown","town",lx0,ly0,"Quarry town. The town itself lies below ground, under a quarry floor at 38 m. Inside the 100-year flood plain: the quarry fills in a 1-in-100-year flood.",0,"quarry")
