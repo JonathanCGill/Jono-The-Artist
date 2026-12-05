@@ -39,10 +39,13 @@ input[type=range]{width:180px;height:44px;accent-color:var(--crim)}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:28px}
 .tb{border:3px solid var(--crim);padding:16px 18px}
 .tb h2{font:700 30px/1.05 "Saira Condensed",sans-serif;margin:0}
+h1,.tb h2{overflow-wrap:anywhere}
 .tb h2 small{display:block;font-weight:400;font-size:22px;color:var(--mute)}
 table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
-td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px;border-bottom:1px solid var(--line)}
+td{padding:5px 0;overflow-wrap:anywhere}
+td:first-child{flex:1 1 9em}
+td:last-child{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
 .notes h3{font:600 22px "Saira Condensed",sans-serif;margin:0 0 6px}
 .notes ul{margin:0;padding-left:18px}.notes li{margin-bottom:6px}
 .foot{font-size:13px;color:var(--mute);margin-top:18px}
@@ -71,14 +74,14 @@ td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
  <div class="tb">
   <h2>AEROMECHANICA<small>Choc"H"olatus V2.40 · scale model 1:144</small></h2>
   <table>
-   <tr><td>Length overall (fuselage + retrices)</td><td>53.28 m</td></tr>
-   <tr><td>Fuselage / cabin length</td><td>41.76 m</td></tr>
-   <tr><td>Cabin width</td><td>11.09 m</td></tr>
-   <tr><td>Fuselage height</td><td>11.52 m</td></tr>
-   <tr><td>Retrices</td><td>11.52 m</td></tr>
-   <tr><td>Wingspan (Rev A, full)</td><td>120.96 m</td></tr>
-   <tr><td>Half span: brachium / antebrachium / manus</td><td>18.58 / 12.67 / 23.68 m</td></tr>
-   <tr><td>Height on land, chilling to preening</td><td>15.98 – 18.72 m</td></tr>
+   <tr><td>Length overall (fuselage + retrices)</td><td>53.28&nbsp;m</td></tr>
+   <tr><td>Fuselage / cabin length</td><td>41.76&nbsp;m</td></tr>
+   <tr><td>Cabin width</td><td>11.09&nbsp;m</td></tr>
+   <tr><td>Fuselage height</td><td>11.52&nbsp;m</td></tr>
+   <tr><td>Retrices</td><td>11.52&nbsp;m</td></tr>
+   <tr><td>Wingspan (Rev A, full)</td><td>120.96&nbsp;m</td></tr>
+   <tr><td>Half span: brachium / antebrachium / manus</td><td>18.58 / 12.67 / 23.68&nbsp;m</td></tr>
+   <tr><td>Height on land, chilling to preening</td><td>15.98 – 18.72&nbsp;m</td></tr>
    <tr><td>Passengers / crew</td><td>78 / 2 + 2</td></tr>
   </table>
  </div>

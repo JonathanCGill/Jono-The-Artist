@@ -42,18 +42,18 @@ The railway was extended to the terminal, and Hill Town finally had a reason to 
 <div class="m-figs" markdown>
 
 <figure markdown>
-[![Approach and departure chart 10-1 for runway 08/26 at Hill Town International Airport](charts/approach-chart-10-1.jpg){ loading=lazy width="1697" height="2400" }](charts/aeromechanica-charts-a4.pdf)
+[![Approach and departure chart 10-1 for runway 08/26 at Hill Town International Airport](charts/htia-approach-chart-10-1.jpg){ loading=lazy width="1697" height="2400" }](charts/htia-charts-a4.pdf)
 <figcaption>Chart 10-1: approach and departure.</figcaption>
 </figure>
 
 <figure markdown>
-[![Aerodrome chart 10-9 for Hill Town International Airport, with the runway, taxiways, terminal and aerodrome data](charts/aerodrome-chart-10-9.jpg){ loading=lazy width="1697" height="2400" }](charts/aeromechanica-charts-a4.pdf)
+[![Aerodrome chart 10-9 for Hill Town International Airport, with the runway, taxiways, terminal and aerodrome data](charts/htia-aerodrome-chart-10-9.jpg){ loading=lazy width="1697" height="2400" }](charts/htia-charts-a4.pdf)
 <figcaption>Chart 10-9: aerodrome chart and data.</figcaption>
 </figure>
 
 </div>
 
-[Download both charts (PDF, two A4 pages)](charts/aeromechanica-charts-a4.pdf)
+[Download both charts (PDF, two A4 pages)](charts/htia-charts-a4.pdf)
 
 ## The aircraft
 
