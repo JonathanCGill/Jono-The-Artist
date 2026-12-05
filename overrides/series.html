@@ -5,7 +5,11 @@
   same list from the JSON block at the foot of the page. An optional
   see_also ({ name, url }) adds a link after the blurb, and an optional
   view3d ({ src, title, page }) adds the "3D view" section
-  (partials/view3d.html) below the works.
+  (partials/view3d.html) below the works. An optional sheets list (the
+  same fields as a work, plus view3d { view, livery, label }) adds a drawing
+  set above the works, under sheets_title and sheets_lead; each sheet links
+  to the matching view of the 3D model, and works_title then heads the works.
+  Sheets come first in the viewer.
 -#}
 {% extends "main.html" %}
 
@@ -14,25 +18,62 @@
 {% block container %}
 {%- set m = page.meta -%}
 {%- set w = m.name.split() | map('length') | max -%}
+{%- set sheets = m.sheets or [] -%}
+{%- set all = sheets + m.works -%}
+{%- set ht = 'h3' if sheets else 'h2' -%}
 <div class="jono m">
   <section class="m-head">
     <div class="m-head__title{% if w > 8 %} m-head__title--long{% endif %}" style="--chars: {{ w }}">
-      <span class="m-kicker">Series · {{ m.works | length }} works</span>
+      <span class="m-kicker">Series · {{ all | length }} works</span>
       <h1 class="m-display">{{ m.name }}</h1>
     </div>
     <p class="m-lead">{{ m.blurb }}{% if m.see_also %} <a href="{{ m.see_also.url }}">{{ m.see_also.name }} →</a>{% endif %}</p>
   </section>
 
-  <section class="m-rule" aria-label="Works">
+  {%- if sheets %}
+  <section class="m-rule m-set" aria-labelledby="m-sheets-title">
     <div class="m-wrap">
+      <div class="m-set__head">
+        <h2 class="m-h2" id="m-sheets-title">{{ m.sheets_title }}</h2>
+        {%- if m.sheets_lead %}
+        <p class="m-set__lead">{{ m.sheets_lead }}</p>
+        {%- endif %}
+      </div>
       <div class="m-works">
-        {%- for w in m.works %}
+        {%- for w in sheets %}
         <figure class="m-work" id="{{ w.slug }}">
           <button class="m-work__mat" type="button" data-index="{{ loop.index0 }}" aria-label="View {{ w.title }}">
             <span class="m-work__fit"><img loading="lazy" decoding="async" src="{{ w.src }}" width="{{ w.w }}" height="{{ w.h }}" alt="{{ w.alt }}"></span>
           </button>
           <figcaption class="m-work__cap">
-            <h2 class="m-work__title">{{ w.title }}</h2>
+            <h3 class="m-work__title">{{ w.title }}</h3>
+            <span class="m-work__meta">{{ w.meta }}</span>
+            {%- if w.view3d and m.view3d %}
+            <a class="m-work__3d" href="#m-3d-title" data-view="{{ w.view3d.view }}"{% if w.view3d.livery %} data-livery="{{ w.view3d.livery }}"{% endif %}>{{ w.view3d.label }} in 3D ↓</a>
+            {%- endif %}
+          </figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="m-rule{% if m.works_title %} m-set{% endif %}"{% if m.works_title %} aria-labelledby="m-works-title"{% else %} aria-label="Works"{% endif %}>
+    <div class="m-wrap">
+      {%- if m.works_title %}
+      <div class="m-set__head">
+        <h2 class="m-h2" id="m-works-title">{{ m.works_title }}</h2>
+      </div>
+      {%- endif %}
+      <div class="m-works">
+        {%- for w in m.works %}
+        <figure class="m-work" id="{{ w.slug }}">
+          <button class="m-work__mat" type="button" data-index="{{ sheets | length + loop.index0 }}" aria-label="View {{ w.title }}">
+            <span class="m-work__fit"><img loading="lazy" decoding="async" src="{{ w.src }}" width="{{ w.w }}" height="{{ w.h }}" alt="{{ w.alt }}"></span>
+          </button>
+          <figcaption class="m-work__cap">
+            <{{ ht }} class="m-work__title">{{ w.title }}</{{ ht }}>
             <span class="m-work__meta">{{ w.meta }}</span>
           </figcaption>
         </figure>
@@ -56,7 +97,7 @@
       <button class="m-viewer__close" type="button">Close ✕</button>
     </div>
     <div class="m-viewer__stage">
-      <img class="m-viewer__img" src="{{ m.works[0].src }}" width="{{ m.works[0].w }}" height="{{ m.works[0].h }}" alt="">
+      <img class="m-viewer__img" src="{{ all[0].src }}" width="{{ all[0].w }}" height="{{ all[0].h }}" alt="">
       <button class="m-viewer__nav m-viewer__nav--prev" type="button" aria-label="Previous work">←</button>
       <button class="m-viewer__nav m-viewer__nav--next" type="button" aria-label="Next work">→</button>
     </div>
@@ -68,11 +109,14 @@
       </div>
       <div class="m-viewer__actions">
         <a class="m-viewer__story" href="/stories/" hidden>Read the story</a>
+        {%- if m.view3d %}
+        <a class="m-viewer__3d" href="#m-3d-title" hidden>See it in 3D</a>
+        {%- endif %}
         <a class="m-viewer__enquire" href="mailto:jonathan@jonoart.co.za">Enquire →</a>
       </div>
     </div>
   </div>
-  <script type="application/json" id="m-works-data">{{ m.works | tojson }}</script>
+  <script type="application/json" id="m-works-data">{{ all | tojson }}</script>
 </div>
 {% endblock %}
 
