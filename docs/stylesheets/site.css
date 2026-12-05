@@ -11,6 +11,8 @@
   --color-bg: #f3f2f2;
   --color-surface: #eae9e9;
   --color-text: #201e1d;
+  --color-mauve: #93509a; /* only the capital H of ChocHolatus */
+  --color-mauve-light: #d4a5d9; /* the same H on the dark viewer */
   --color-accent: #ec3013;
   --color-accent-600: #dd2b0f;
   --color-accent-700: #ae1800;
@@ -1190,4 +1192,12 @@ html.m-locked body {
 .m-viewer__3d:hover {
   border-color: var(--color-bg);
   color: var(--color-bg);
+}
+
+/* The capital H of ChocHolatus, mauve as on the drawings' title blocks */
+.m-choch {
+  color: var(--color-mauve);
+}
+.m-viewer .m-choch {
+  color: var(--color-mauve-light);
 }

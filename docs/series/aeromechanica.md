@@ -7,42 +7,42 @@ blurb: "Creatures fitted with the airframes of real aircraft. A small war fought
 see_also: { name: "See also: Hill Town, home of Hill Town International Airport, where Aeromechanica builds its aircraft", url: "/Hilltown/" }
 next: { name: "Rurban", url: "/series/rurban/" }
 view3d: { src: "/aeromechanica/aeromechanica-3d.html", title: "Aeromechanica Chocolatus 3D massing model", page: "/aeromechanica/" }
-sheets_title: "The Chocholatus drawing set"
-sheets_lead: "The working drawings for the Chocholatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. The 3D model further down is built from them: each sheet opens the model at the matching view."
+sheets_title: "The ChocHolatus drawing set"
+sheets_lead: "The working drawings for the ChocHolatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. The 3D model further down is built from them: each sheet opens the model at the matching view."
 sheets:
-  - title: "Chocholatus, Sheet 1: Plan View (Top)"
+  - title: "ChocHolatus, Sheet 1: Plan View (Top)"
     slug: "chocholatus-sheet-1"
     src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%201.jpg"
     w: 3195
     h: 2225
-    alt: "Aeromechanica Chocholatus Sheet 1, plan view from above in autumn livery: the fuselage, the right wing dimensioned as brachium, antebrachium and manus, the retrices, and a crimson title block with length 53.28 m and Rev A wingspan 120.96 m"
+    alt: "Aeromechanica ChocHolatus Sheet 1, plan view from above in autumn livery: the fuselage, the right wing dimensioned as brachium, antebrachium and manus, the retrices, and a crimson title block with length 53.28 m and Rev A wingspan 120.96 m"
     meta: "Watercolour & Ink · Paper · 2026"
     note: "Plan from above, autumn livery. The wingspan was revised from 207.4 m to 120.96 m."
     view3d: { view: "top", livery: "autumn", label: "Top view" }
-  - title: "Chocholatus, Sheet 2: Front and Back"
+  - title: "ChocHolatus, Sheet 2: Front and Back"
     slug: "chocholatus-sheet-2"
     src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%202.jpg"
     w: 3226
     h: 2112
-    alt: "Aeromechanica Chocholatus Sheet 2, front and back elevations in spring livery, with the retrices preening and chilling, and the landing gear variants for asphalt, water and trees"
+    alt: "Aeromechanica ChocHolatus Sheet 2, front and back elevations in spring livery, with the retrices preening and chilling, and the landing gear variants for asphalt, water and trees"
     meta: "Watercolour & Ink · Paper · 2026"
     note: "Front and back, spring livery. Landing gear for asphalt, water and trees."
     view3d: { view: "front", livery: "spring", label: "Front view" }
-  - title: "Chocholatus, Sheet 3: Side and Engine"
+  - title: "ChocHolatus, Sheet 3: Side and Engine"
     slug: "chocholatus-sheet-3"
     src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%203.jpg"
     w: 3189
     h: 2281
-    alt: "Aeromechanica Chocholatus Sheet 3, side elevation in summer livery above a winter-livery cutaway of cockpit, cabin, fuel storage and cargo holds, with Detail A, the high-nutrition bypass propulsion system"
+    alt: "Aeromechanica ChocHolatus Sheet 3, side elevation in summer livery above a winter-livery cutaway of cockpit, cabin, fuel storage and cargo holds, with Detail A, the high-nutrition bypass propulsion system"
     meta: "Watercolour & Ink · Paper · 2026"
     note: "Side elevation in summer livery, the winter-livery cutaway, and Detail A: the high-nutrition bypass propulsion system."
     view3d: { view: "side", label: "Side view" }
-  - title: "Chocholatus, Sheet 4: Avionics"
+  - title: "ChocHolatus, Sheet 4: Avionics"
     slug: "chocholatus-sheet-4"
     src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%204.jpg"
     w: 3317
     h: 2240
-    alt: "Aeromechanica Chocholatus Sheet 4, avionics: the fibre and electrical network through the fuselage and wing, the FlightGPT data room, and a table of neural net activity by flight phase"
+    alt: "Aeromechanica ChocHolatus Sheet 4, avionics: the fibre and electrical network through the fuselage and wing, the FlightGPT data room, and a table of neural net activity by flight phase"
     meta: "Watercolour & Ink · Paper · 2026"
     note: "Flight management, flight controls, FlightGPT and Comoverlay. The network runs from the radome to every feather."
     view3d: { view: "top", label: "Top view" }

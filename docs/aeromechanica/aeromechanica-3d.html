@@ -10,17 +10,18 @@
 /*
 VOICE: a drafting sheet from the Aeromechanica PLC drawing office, plain and exact
 IDEA: the third sheet in Jono's set, a perspective plate with the same title block
-PICTURE: a rotatable massing model of Choc"H"olatus V2.40 built from sheets 1 and 2
+PICTURE: a rotatable massing model of ChocHolatus V2.40 built from sheets 1 and 2
 COLOUR and TYPE: white paper, black ink, crimson title-block frame, autumn orange accent; Saira Condensed caps like the hand lettering
 LAYOUT: model first and large, controls under it, spec block in a crimson frame
 */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141116);--ink:light-dark(#1d1a1f,#ece6ee);--mute:light-dark(#5d5760,#a79fab);--line:light-dark(#d9d3dc,#3a333f);--crim:light-dark(#b3124e,#e0457f);--org:#e0953a;--panel:light-dark(#ffffff,#1d1820)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141116);--ink:light-dark(#1d1a1f,#ece6ee);--mute:light-dark(#5d5760,#a79fab);--line:light-dark(#d9d3dc,#3a333f);--crim:light-dark(#b3124e,#e0457f);--org:#e0953a;--panel:light-dark(#ffffff,#1d1820);--mauve:light-dark(#93509a,#d4a5d9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 h1{font:700 clamp(32px,5vw,48px)/1.05 "Saira Condensed",sans-serif;margin:0;letter-spacing:.01em;text-wrap:balance}
 h1 span{font-weight:400;color:var(--mute)}
+h1 .h,.tb .h{font-weight:inherit;color:var(--mauve)}
 .sub{margin:6px 0 0;color:var(--mute);font-size:16px}
 .wrap{max-width:1240px;margin:0 auto}
 .fig{position:relative;height:clamp(340px,62vh,640px);margin-top:16px;border:1px solid var(--line);background:var(--panel);touch-action:none}
@@ -55,7 +56,7 @@ td:last-child{margin-left:auto;text-align:right;font-variant-numeric:tabular-num
 </head>
 <body>
 <div class="band"><div class="wrap">
-<h1>Aeromechanica Choc"H"olatus V2.40 <span>· perspective</span></h1>
+<h1>Aeromechanica Choc<span class="h">H</span>olatus V2.40 <span>· perspective</span></h1>
 <p class="sub">Massing model built from Plan View Sheet 1 (top) and Sheet 2 (front/back), plus the side pencil study. Measures in metres.</p>
 
 <div class="fig" id="fig"><div class="msg" id="msg">Loading 3D viewer…</div><div class="hint">Drag to orbit · pinch or scroll to zoom</div></div>
@@ -72,7 +73,7 @@ td:last-child{margin-left:auto;text-align:right;font-variant-numeric:tabular-num
 
 <div class="grid">
  <div class="tb">
-  <h2>AEROMECHANICA<small>Choc"H"olatus V2.40 · scale model 1:144</small></h2>
+  <h2>AEROMECHANICA<small>Choc<span class="h">H</span>olatus V2.40 · scale model 1:144</small></h2>
   <table>
    <tr><td>Length overall (fuselage + retrices)</td><td>53.28&nbsp;m</td></tr>
    <tr><td>Fuselage / cabin length</td><td>41.76&nbsp;m</td></tr>

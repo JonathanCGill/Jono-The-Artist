@@ -188,7 +188,7 @@ description: >-
     </tr>
     <tr>
       <td class="cat-ref" data-label="Ref">AM-16</td>
-      <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 1: Plan View (Top)<small>Plan from above, autumn livery. Length 53.28 m, Rev A wingspan 120.96 m.</small></span></td>
+      <td data-label="Title"><span class="cat-title">Aeromechanica Choc<span class="m-choch">H</span>olatus, Sheet 1: Plan View (Top)<small>Plan from above, autumn livery. Length 53.28 m, Rev A wingspan 120.96 m.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
       <td class="cat-spec" data-label="Support">Paper</td>
       <td class="cat-spec" data-label="Size"></td>
@@ -196,7 +196,7 @@ description: >-
     </tr>
     <tr>
       <td class="cat-ref" data-label="Ref">AM-17</td>
-      <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 2: Front and Back<small>Front and back elevations, spring livery, with the landing gear for asphalt, water and trees.</small></span></td>
+      <td data-label="Title"><span class="cat-title">Aeromechanica Choc<span class="m-choch">H</span>olatus, Sheet 2: Front and Back<small>Front and back elevations, spring livery, with the landing gear for asphalt, water and trees.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
       <td class="cat-spec" data-label="Support">Paper</td>
       <td class="cat-spec" data-label="Size"></td>
@@ -204,7 +204,7 @@ description: >-
     </tr>
     <tr>
       <td class="cat-ref" data-label="Ref">AM-18</td>
-      <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 3: Side and Engine<small>Side elevation in summer livery, winter-livery cutaway and Detail A, the high-nutrition bypass propulsion system.</small></span></td>
+      <td data-label="Title"><span class="cat-title">Aeromechanica Choc<span class="m-choch">H</span>olatus, Sheet 3: Side and Engine<small>Side elevation in summer livery, winter-livery cutaway and Detail A, the high-nutrition bypass propulsion system.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
       <td class="cat-spec" data-label="Support">Paper</td>
       <td class="cat-spec" data-label="Size"></td>
@@ -212,7 +212,7 @@ description: >-
     </tr>
     <tr>
       <td class="cat-ref" data-label="Ref">AM-19</td>
-      <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 4: Avionics<small>Network and electrics, the FlightGPT data room and the neural net status by flight phase.</small></span></td>
+      <td data-label="Title"><span class="cat-title">Aeromechanica Choc<span class="m-choch">H</span>olatus, Sheet 4: Avionics<small>Network and electrics, the FlightGPT data room and the neural net status by flight phase.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
       <td class="cat-spec" data-label="Support">Paper</td>
       <td class="cat-spec" data-label="Size"></td>

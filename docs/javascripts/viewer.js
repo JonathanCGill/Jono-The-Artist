@@ -32,6 +32,20 @@
     try { history.replaceState(null, '', url); } catch (e) { /* file:// */ }
   }
 
+  // ChocHolatus keeps its capital H in mauve, as on the series page.
+  function setTitle(text) {
+    title.textContent = '';
+    text.split('ChocHolatus').forEach(function (part, i) {
+      if (i) {
+        var h = document.createElement('span');
+        h.className = 'm-choch';
+        h.textContent = 'H';
+        title.append('Choc', h, 'olatus');
+      }
+      title.append(part);
+    });
+  }
+
   function preload(i) {
     var w = works[(i + works.length) % works.length];
     new Image().src = w.src;
@@ -45,7 +59,7 @@
     img.alt = w.alt;
     img.src = w.src;
     pos.textContent = series + ' · ' + (idx + 1) + ' / ' + works.length;
-    title.textContent = w.title;
+    setTitle(w.title);
     meta.textContent = w.meta;
     note.textContent = w.note || '';
     note.hidden = !w.note;

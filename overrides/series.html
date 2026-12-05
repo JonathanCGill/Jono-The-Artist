@@ -9,7 +9,8 @@
   same fields as a work, plus view3d { view, livery, label }) adds a drawing
   set above the works, under sheets_title and sheets_lead; each sheet links
   to the matching view of the 3D model, and works_title then heads the works.
-  Sheets come first in the viewer.
+  Sheets come first in the viewer. ChocHolatus is written with its capital
+  H in mauve (.m-choch) wherever a title or heading shows it.
 -#}
 {% extends "main.html" %}
 
@@ -34,9 +35,9 @@
   <section class="m-rule m-set" aria-labelledby="m-sheets-title">
     <div class="m-wrap">
       <div class="m-set__head">
-        <h2 class="m-h2" id="m-sheets-title">{{ m.sheets_title }}</h2>
+        <h2 class="m-h2" id="m-sheets-title">{{ m.sheets_title | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }}</h2>
         {%- if m.sheets_lead %}
-        <p class="m-set__lead">{{ m.sheets_lead }}</p>
+        <p class="m-set__lead">{{ m.sheets_lead | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }}</p>
         {%- endif %}
       </div>
       <div class="m-works">
@@ -46,7 +47,7 @@
             <span class="m-work__fit"><img loading="lazy" decoding="async" src="{{ w.src }}" width="{{ w.w }}" height="{{ w.h }}" alt="{{ w.alt }}"></span>
           </button>
           <figcaption class="m-work__cap">
-            <h3 class="m-work__title">{{ w.title }}</h3>
+            <h3 class="m-work__title">{{ w.title | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }}</h3>
             <span class="m-work__meta">{{ w.meta }}</span>
             {%- if w.view3d and m.view3d %}
             <a class="m-work__3d" href="#m-3d-title" data-view="{{ w.view3d.view }}"{% if w.view3d.livery %} data-livery="{{ w.view3d.livery }}"{% endif %}>{{ w.view3d.label }} in 3D ↓</a>
@@ -73,7 +74,7 @@
             <span class="m-work__fit"><img loading="lazy" decoding="async" src="{{ w.src }}" width="{{ w.w }}" height="{{ w.h }}" alt="{{ w.alt }}"></span>
           </button>
           <figcaption class="m-work__cap">
-            <{{ ht }} class="m-work__title">{{ w.title }}</{{ ht }}>
+            <{{ ht }} class="m-work__title">{{ w.title | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }}</{{ ht }}>
             <span class="m-work__meta">{{ w.meta }}</span>
           </figcaption>
         </figure>

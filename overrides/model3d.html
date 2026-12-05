@@ -27,7 +27,7 @@
       {%- for c in m.more %}
       <a class="m-more__cell" href="{{ c.url }}">
         <span class="m-more__label">{{ c.label }}</span>
-        <span class="m-more__name">{{ c.name }} →</span>
+        <span class="m-more__name">{{ c.name | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }} →</span>
       </a>
       {%- endfor %}
     </div>

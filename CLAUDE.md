@@ -91,7 +91,7 @@ Each work has `title`, `slug` (the viewer's URL hash, unique per page), `src`
 story" only when it is set). An optional `sheets` list (same fields as a work,
 plus `view3d: { view, livery, label }`) puts a drawing set above the works,
 headed by `sheets_title` and `sheets_lead`, with `works_title` then heading the
-works; Aeromechanica uses it for the Chocholatus sheets. Each sheet links to the
+works; Aeromechanica uses it for the ChocHolatus sheets. Each sheet links to the
 3D model on the page at the matching view (`view`: q, top, front, side or low;
 `livery`: autumn or spring), which the model reads from its URL hash as
 `#view=top&livery=autumn`. A new sheet is one more entry in the list. The works count on the page is computed, but the
