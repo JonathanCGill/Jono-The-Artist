@@ -551,6 +551,9 @@ body {
 .m-3d {
   padding: clamp(40px, 6vw, 80px) 0 0;
 }
+.m-3d .m-h2 {
+  scroll-margin-top: 80px;
+}
 .m-3d__head {
   display: flex;
   justify-content: space-between;
@@ -1153,4 +1156,38 @@ html.m-locked body {
   max-width: 760px;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* ── Series: a headed set (the drawing sheets, then the works) ── */
+.m-set__head {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(24px, 3vw, 40px);
+  display: grid;
+  gap: 16px;
+}
+.m-set .m-works {
+  border-top: 2px solid var(--color-divider);
+}
+.m-set__lead {
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-neutral-800);
+  text-wrap: pretty;
+}
+.m-work__3d {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  align-self: flex-start;
+}
+.m-viewer__3d {
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-bg);
+  border: 1px solid var(--color-neutral-600);
+}
+.m-viewer__3d:hover {
+  border-color: var(--color-bg);
+  color: var(--color-bg);
 }

@@ -234,6 +234,11 @@ seg('tail','t',v=>{tailT=(v==='high'?55:-6)*D;if(still)tailNow=tailT;});
 seg('liv','l',livery);
 const dr=document.getElementById('droop'),dv=document.getElementById('dv');
 dr.addEventListener('input',()=>{droop=dr.value*D;dv.textContent=dr.value+'°';setDroop();});
+// ---- deep links: #view=top&livery=spring, used by the drawing sheets on the series page ----
+function fromHash(){const q=new URLSearchParams(location.hash.slice(1));
+ [['views','v',q.get('view')],['liv','l',q.get('livery')]].forEach(([id,a,val])=>{if(!val)return;
+  const b=[...document.getElementById(id).querySelectorAll('button')].find(x=>x.dataset[a]===val);if(b)b.click();});}
+addEventListener('hashchange',fromHash);fromHash();
 
 // ---- size + loop ----
 function size(){const w=fig.clientWidth,h=fig.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
