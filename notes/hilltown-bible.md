@@ -141,20 +141,22 @@ Added by the Gazette:
   Eleven deviations in the certification sorties; the bird right on all
   eleven.
 - 1987: the Clock Inn sighting. Regulars report Jesus of Nazareth passing on
-  the Pilgrims' Way to Emmaus, with a troop of people. Never confirmed: the
-  history page still says "Nobody has seen it happen yet", so it stays a
-  Clock Inn claim, not an accepted fact. The Dean has no comment. The table
+  the Pilgrims' Way to Emmaus, with a troop of people. Never confirmed: no
+  one got a photograph, and there was no CCTV at that spot. The official line
+  is the history page's "Nobody has seen it happen yet". People claim to have;
+  the town is not so sure. Keep it there: claimed, never proven, never
+  dismissed. The Dean has no comment. The table
   by the window has been kept free ever since. The Gazette (7 December 2026)
   has Bert say 1987 was the last thing worth chalking up, "and that was not
   an aircraft."
 - Chocolatus became Chocholatus when the H series was introduced. Earlier
   aircraft and the paintings are Chocolatus; the drawing set (V2.40) is the
-  H series, Chocholatus.
+  H series, Chocholatus. Officially the H stands for Hawk. Really it stands
+  for Hooray: it worked. Clive will only ever say Hawk; Peg knows better.
 
 ## Open questions
 
-- What is the H series, and what does the H stand for?
-- Did anyone at the Clock Inn in 1987 photograph the troop?
+- What did the H series change, apart from the H?
 
 ## Threads to pick up
 
