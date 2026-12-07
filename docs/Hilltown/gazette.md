@@ -20,6 +20,6 @@ The certification papers, seen by the Gazette, run to 412 pages. The architectur
 
 Captain Sunita Hale, senior Chocholatus captain, flew the certification sorties. Her report records eleven occasions on which the Adviser found a difference between the bird and the flight plan. On all eleven the bird was right. "The Adviser was very clear each time," she said. "It is a good instrument. It just hasn't met a pigeon."
 
-At the Clock Inn, landlord Bert Annable said the board of pilots who missed the hill had not needed a new name since 1987, and he saw no reason to buy more chalk.
+At the Clock Inn, landlord Bert Annable said the last thing worth chalking up was in 1987, and that was not an aircraft.
 
 The Adviser's own log for the final sortie, released with the papers, holds one entry: "Deviation noted. Deferred to crew. Crew deferred to bird."

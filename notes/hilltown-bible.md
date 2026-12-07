@@ -27,6 +27,10 @@ The boy in Aeromechanica Chocolatus Evolution (panels dated 1972, 1976, 1985,
 2026). The company history is the cover story; the album is the truth. Keep
 the Founder offstage.
 
+**Harold Pointer-Shuttleworth, Chief Executive.** Runs Aeromechanica PLC.
+The natural opposite of Peg: she draws what the aircraft is, he announces
+what it will be. Clive works for him.
+
 **Margaret "Peg" Ollerton, Chief Draughtswoman.** Her initials are on every
 title block. Drew the original 207.4 m wingspan, lost the argument with the
 hangar doors and signed Rev A (120.96 m) under protest. Drew Sheet 5, the
@@ -57,6 +61,10 @@ exists. He turns up at every crisis anyway. Never named.
 
 ### The town
 
+**Rupert Paddington, Editor of The Hill Town Gazette.** Prints Clive's press
+releases straight and lets someone else contradict them. Never comments
+himself; the Gazette has no leader column.
+
 **Ruth Delve, chair of the Moletown Stone Owners' Association.** Every
 runway, terminal and cathedral repair needs stone, and she reminds everyone
 whose it is. Institutional memory, best negotiator in the county.
@@ -71,8 +79,9 @@ a surprising number of people in town. Has opinions about water management.
 Will see the 2052 flood coming before anyone.
 
 **Bert Annable, landlord of the Clock Inn.** Keeps the chalk board of pilots
-who missed the hill. No new name on it since 1987. Hears everything the press
-office does not release. Keeps the table by the window free, in case.
+who missed the hill. Hears everything the press office does not release.
+Keeps the table by the window free, in case. Was behind the bar in 1987
+(see below).
 
 ## Fixed facts (already on the site)
 
@@ -131,17 +140,21 @@ Added by the Gazette:
 - 7 December 2026: Comoverlay Adviser certified. Papers run to 412 pages.
   Eleven deviations in the certification sorties; the bird right on all
   eleven.
-- Clock Inn board: no new name since 1987.
+- 1987: the Clock Inn sighting. Regulars report Jesus of Nazareth passing on
+  the Pilgrims' Way to Emmaus, with a troop of people. Never confirmed: the
+  history page still says "Nobody has seen it happen yet", so it stays a
+  Clock Inn claim, not an accepted fact. The Dean has no comment. The table
+  by the window has been kept free ever since. The Gazette (7 December 2026)
+  has Bert say 1987 was the last thing worth chalking up, "and that was not
+  an aircraft."
+- Chocolatus became Chocholatus when the H series was introduced. Earlier
+  aircraft and the paintings are Chocolatus; the drawing set (V2.40) is the
+  H series, Chocholatus.
 
 ## Open questions
 
-- Chocolatus or Chocholatus? The paintings say Chocolatus, the drawing set
-  says Chocholatus V2.40. One reading: Chocholatus is the V2 redesign. Decide
-  before a story leans on it.
-- Who runs Aeromechanica now? A chairman or chief executive is the obvious
-  missing character, and the natural opposite of Peg.
-- What happened in 1987 at the Clock Inn?
-- Who edits the Gazette?
+- What is the H series, and what does the H stand for?
+- Did anyone at the Clock Inn in 1987 photograph the troop?
 
 ## Threads to pick up
 
@@ -150,3 +163,5 @@ Added by the Gazette:
 - The Musculus at Ringway: Hill Town aircraft away from home.
 - The gentleman from Aeromechanik's first appearance.
 - Captain Hale against FlightGPT, on the record.
+- Harold Pointer-Shuttleworth's first announcement, and Peg's drawing of it.
+- The 1987 sighting: anniversary piece, or a second sighting.
