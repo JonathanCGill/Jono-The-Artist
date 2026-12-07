@@ -8,11 +8,11 @@ see_also: { name: "See also: Hill Town, home of Hill Town International Airport,
 next: { name: "Rurban", url: "/series/rurban/" }
 view3d: { src: "/aeromechanica/aeromechanica-3d.html", title: "Aeromechanica Chocolatus 3D massing model", page: "/aeromechanica/" }
 sheets_title: "The Chocholatus drawing set"
-sheets_lead: "The working drawings for the Chocholatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. The 3D model further down is built from them: each sheet opens the model at the matching view."
+sheets_lead: "The working drawings for the Chocholatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. The 3D model further down is built from them: Sheets 1 to 4 open the model at the matching view."
 sheets:
   - title: "Chocholatus, Sheet 1: Plan View (Top)"
     slug: "chocholatus-sheet-1"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%201.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%201.jpg"
     w: 3195
     h: 2225
     alt: "Aeromechanica Chocholatus Sheet 1, plan view from above in autumn livery: the fuselage, the right wing dimensioned as brachium, antebrachium and manus, the retrices, and a crimson title block with length 53.28 m and Rev A wingspan 120.96 m"
@@ -21,7 +21,7 @@ sheets:
     view3d: { view: "top", livery: "autumn", label: "Top view" }
   - title: "Chocholatus, Sheet 2: Front and Back"
     slug: "chocholatus-sheet-2"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%202.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%202.jpg"
     w: 3226
     h: 2112
     alt: "Aeromechanica Chocholatus Sheet 2, front and back elevations in spring livery, with the retrices preening and chilling, and the landing gear variants for asphalt, water and trees"
@@ -30,7 +30,7 @@ sheets:
     view3d: { view: "front", livery: "spring", label: "Front view" }
   - title: "Chocholatus, Sheet 3: Side and Engine"
     slug: "chocholatus-sheet-3"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%203.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%203.jpg"
     w: 3189
     h: 2281
     alt: "Aeromechanica Chocholatus Sheet 3, side elevation in summer livery above a winter-livery cutaway of cockpit, cabin, fuel storage and cargo holds, with Detail A, the high-nutrition bypass propulsion system"
@@ -39,7 +39,7 @@ sheets:
     view3d: { view: "side", label: "Side view" }
   - title: "Chocholatus, Sheet 4: Avionics"
     slug: "chocholatus-sheet-4"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%204.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%204.jpg"
     w: 3317
     h: 2240
     alt: "Aeromechanica Chocholatus Sheet 4, avionics: the fibre and electrical network through the fuselage and wing, the FlightGPT data room, and a table of neural net activity by flight phase"
@@ -48,7 +48,7 @@ sheets:
     view3d: { view: "top", label: "Top view" }
   - title: "Chocholatus, Sheet 5: Cerebrum Aeromechanicum, Neural Architecture Mk II"
     slug: "chocholatus-sheet-5"
-    src: "/watercolours/Aeromechanica%20ChocHaltus%20NeuralNet.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%205.jpg"
     w: 2641
     h: 1905
     alt: "Aeromechanica Chocholatus Sheet 5, Cerebrum Aeromechanicum: the neural architecture of the Aeromechanica brain, built from Neuronet processor chips wired to cameras, microphones, pitot tubes and touch pads, with the Comoverlay Adviser overseeing it"
