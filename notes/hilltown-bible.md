@@ -1,5 +1,8 @@
 # Hill Town: reference sheet
 
+The Gazette is in draft at `notes/gazette-draft.md`, unpublished until the
+characters are further along.
+
 Private working notes for the Hill Town and Aeromechanica fiction. This file
 sits outside `docs/`, so MkDocs never publishes it. Check it before writing a
 Gazette entry or a story; add to it after.

@@ -1,16 +1,16 @@
 ---
 template: model3d.html
 title: "Aeromechanica in 3D"
-description: "Two rotatable 3D models from Jonathan Gill's Aeromechanica drawings: the Chocolatus airliner, and Cerebrum Aeromechanicum, the neural architecture of its brain."
+description: "Two rotatable 3D models from Jonathan Gill's Aeromechanica drawings: the ChocHolatus airliner, and Cerebrum Aeromechanicum, the neural architecture of its brain."
 name: "Aeromechanica in 3D"
 kicker: "Aeromechanica · 3D"
-standfirst: "Two models built from the drawing set: the Chocolatus airliner, and the brain that flies it. Drag to turn them, switch the view, and click through the parts."
+standfirst: "Two models built from the drawing set: the ChocHolatus airliner, and the brain that flies it. Drag to turn them, switch the view, and click through the parts."
 models:
-  - id: "m-3d-chocolatus"
-    heading: "Chocolatus"
+  - id: "m-3d-chocholatus"
+    heading: "ChocHolatus"
     lead: "A massing model built from the top and front sheets and the side pencil study. Switch the view and change the livery."
     src: "/aeromechanica/aeromechanica-3d.html"
-    title: "Aeromechanica Chocolatus 3D massing model"
+    title: "Aeromechanica ChocHolatus 3D massing model"
     page: "/aeromechanica/aeromechanica-3d.html"
   - id: "m-3d-cerebrum"
     heading: "Cerebrum Aeromechanicum"

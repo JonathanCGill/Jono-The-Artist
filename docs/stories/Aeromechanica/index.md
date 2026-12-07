@@ -174,6 +174,6 @@ So the company history is the cover story and the album is the truth. Behind the
 
 ## 3D view
 
-The Chocolatus and its brain, Cerebrum Aeromechanicum, are both modelled in 3D: [Aeromechanica in 3D](../../aeromechanica/index.md).
+The ChocHolatus and its brain, Cerebrum Aeromechanicum, are both modelled in 3D: [Aeromechanica in 3D](../../aeromechanica/index.md).
 
 </div>
