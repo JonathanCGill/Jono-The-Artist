@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerebrum Aeromechanicum, Neural Architecture Mk II, 3D</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --ink:#1d1c1a; --muted:#6b675f; --line:#d8d3c7; --panel:#fffdf8;
+    --p0:#c8452f; --p1:#e09a2b; --p2:#6aa53a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0}
+  canvas{display:block}
+  #title{position:absolute;top:14px;left:16px;pointer-events:none;max-width:60%}
+  #title h1{margin:0;font-size:26px;letter-spacing:.04em;font-weight:700}
+  #title h2{margin:2px 0 0;font-size:15px;font-weight:400;letter-spacing:.06em}
+  #title p{margin:2px 0 0;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  #toolbar{position:absolute;left:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 380px)}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .row span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-right:4px;min-width:62px}
+  button{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);border-radius:6px;cursor:pointer}
+  button:hover{border-color:#a9a395}
+  button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #panel{position:absolute;top:14px;right:14px;bottom:14px;width:340px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+  #panelHead{padding:12px 14px;border-bottom:1px solid var(--line)}
+  #panelHead h3{margin:0;font-size:16px}
+  #panelHead .sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.04em}
+  #panelBody{padding:12px 14px;overflow:auto;flex:1;font-size:13px;line-height:1.5}
+  #panelBody h4{margin:12px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  #panelBody p{margin:0 0 6px}
+  .pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;color:#fff;margin-right:4px}
+  .pri0{background:var(--p0)} .pri1{background:var(--p1)} .pri2{background:var(--p2)} .priR{background:#8a7a52}
+  #list{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+  #list .item{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px;cursor:pointer}
+  #list .item:hover,#list .item.sel{background:#efebe1}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.2)}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;margin-top:4px}
+  .legend div{display:flex;align-items:center;gap:6px}
+  .swatch{width:18px;height:4px;border-radius:2px}
+  .lbl{position:absolute;transform:translate(-50%,-50%);font-size:11px;padding:2px 6px;border-radius:4px;
+    background:rgba(255,253,248,.85);border:1px solid var(--line);white-space:nowrap;pointer-events:none;color:var(--ink)}
+  .lbl.sensor{font-size:10px;color:var(--muted);background:rgba(255,253,248,.7)}
+  .lbl.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #chip{display:grid;grid-template-columns:28px 1fr 34px;grid-template-rows:auto auto auto auto auto;gap:4px;
+    background:#b9de6a;border:2px solid var(--ink);padding:6px;border-radius:4px;margin:8px 0;font-size:11px;font-weight:600}
+  #chip div{background:#e9e6dc;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:4px;text-align:center}
+  #chip .cache{grid-row:1/6;writing-mode:vertical-rl;letter-spacing:.2em}
+  #chip .ps{grid-column:3;grid-row:1/6;writing-mode:vertical-rl;letter-spacing:.2em}
+  #hint{position:absolute;top:96px;left:16px;font-size:11px;color:var(--muted)}
+  @media (max-width:760px){
+    #panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:44%}
+    #toolbar{bottom:calc(44% + 16px);left:8px;max-width:calc(100% - 16px)}
+    #title{max-width:90%} #title h1{font-size:20px} #hint{display:none}
+    .row span{min-width:auto}
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="title">
+  <h1>AEROMECHANICA</h1>
+  <h2>CEREBRUM AEROMECHANICUM</h2>
+  <p>Neural Architecture Mk II · Sheet 1 · NTS · Hill Town International Airport</p>
+</div>
+<div id="hint">Drag to rotate · scroll or pinch to zoom · click a region or sensor</div>
+
+<div id="toolbar">
+  <div class="row"><span>View</span>
+    <button data-view="side" class="on">Side</button>
+    <button data-view="threeq">3/4</button>
+    <button data-view="top">Top</button>
+    <button data-view="front">Front</button>
+    <button data-view="under">Underside</button>
+  </div>
+  <div class="row"><span>Activity</span>
+    <button data-mode="none" class="on">Idle</button>
+    <button data-mode="cruise">Cruise</button>
+    <button data-mode="approach">Approach</button>
+    <button data-mode="tcas">Traffic alert</button>
+    <button data-mode="maint">Maintenance</button>
+  </div>
+  <div class="row"><span>Show</span>
+    <button id="tXray" class="on">X-ray</button>
+    <button id="tLabels" class="on">Labels</button>
+    <button id="tWires" class="on">Wiring</button>
+    <button id="tSpin">Rotate</button>
+    <button id="tChip">Detail A: Neuronet</button>
+  </div>
+</div>
+
+<div id="panel">
+  <div id="panelHead"><h3 id="pTitle">Overview</h3><div class="sub" id="pSub">Select a region or sensor</div></div>
+  <div id="panelBody"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- content ---------- */
+var GROUPS = {
+  sense:  {name:"Sensing",              col:0x3f9f8f},
+  think:  {name:"Thinking and memory",  col:0x7c6fd0},
+  act:    {name:"Action",               col:0xd8603b},
+  route:  {name:"Routing and control",  col:0xd9a63a},
+  body:   {name:"Body and reflex",      col:0x8e8a83},
+  shell:  {name:"Pallium (shell)",      col:0xb9b4a8}
+};
+var PRI = {0:{t:"P0 flight-critical",c:"pri0",hex:0xc8452f},1:{t:"P1 operational",c:"pri1",hex:0xe09a2b},2:{t:"P2 cognitive",c:"pri2",hex:0x6aa53a},R:{t:"Router",c:"priR"}};
+
+var REGIONS = [
+ {id:"pal", name:"Pallium (cerebrum)", group:"shell", shell:true, paired:true,
+  pos:[0.3,0.9,0.55], r:[2.2,1.25,1.0], rotZ:-0.12,
+  bird:"The bird's equivalent of the cortex. Bird forebrains are densely packed: large parrots and corvids hold as many forebrain neurons as some monkeys.",
+  aero:"The main Neuronet array. Turn on X-ray to see the working areas inside it.",
+  inputs:"Via the thalamus, except smell and beak touch, which come in directly.", pri:null},
+ {id:"olf", name:"Olfactory bulbs", group:"sense", paired:true, pos:[2.6,0.48,0.26], r:[0.5,0.22,0.2], rotZ:-0.25,
+  bird:"Smell. The only sense wired straight into the pallium with no thalamic relay.",
+  aero:"Air sampling at the nose: odours, smoke and fumes. The barometer and pitot share the intake. Smoke uses the direct path so it never waits in a queue.",
+  inputs:"Barometer, pitot, odour sensor", pri:1, note:"Smoke escalates to P0"},
+ {id:"wulst", name:"Wulst (hyperpallium)", group:"sense", inner:true, paired:true, pos:[0.4,1.62,0.5], r:[0.85,0.22,0.42], rotZ:-0.1,
+  bird:"The top of the forebrain. Holds the body-touch map and runs the second visual route.",
+  aero:"Skin pads, feather strain and ice sensing, plus wide-field vision.",
+  inputs:"Pressure pads (via the cord and thalamus), wide-angle camera", pri:1},
+ {id:"hip", name:"Hippocampus", group:"think", inner:true, paired:true, pos:[-0.6,1.55,0.18], r:[0.9,0.3,0.2],
+  bird:"Navigation and spatial memory. Homing pigeons rely on it to find their way.",
+  aero:"The flight management system plugs in here: flight plans, routes and remembered approaches to Hill Town International.",
+  inputs:"Flight management system", pri:1},
+ {id:"ento", name:"Entopallium", group:"sense", inner:true, paired:true, pos:[0.6,0.85,0.72], r:[0.55,0.28,0.24],
+  bird:"The main visual recognition area, fed from the tectum through the thalamus.",
+  aero:"Scene cameras: runway, other aircraft, birds and weather.",
+  inputs:"Focused camera", pri:1},
+ {id:"fieldl", name:"Field L", group:"sense", inner:true, paired:true, pos:[-0.95,0.9,0.62], r:[0.4,0.3,0.24],
+  bird:"The primary hearing area.",
+  aero:"Engine and airframe acoustics for health monitoring. Crew voice is passed on to FlightGPT (Human 2 Bird) rather than straight to the controls.",
+  inputs:"Microphones (via the brainstem and thalamus)", pri:1},
+ {id:"ncl", name:"Nidopallium caudolaterale", group:"think", inner:true, paired:true, pos:[-1.45,1.1,0.52], r:[0.45,0.45,0.34],
+  bird:"Decision-making and working memory: the bird's equivalent of the prefrontal cortex.",
+  aero:"FlightGPT reasoning and Comoverlay's expected-vs-real comparisons. It proposes; humans approve anything with serious consequences.",
+  inputs:"Everything, through the broker", pri:2},
+ {id:"arco", name:"Arcopallium", group:"act", inner:true, paired:true, pos:[-0.9,0.25,0.72], r:[0.45,0.3,0.24],
+  bird:"Motor output from the forebrain, plus an amygdala-like part involved in fear.",
+  aero:"The only pallial area allowed to write to the motor topics. Commands wings, feathers, tail and gear.",
+  inputs:"Decisions from the NCL, corrections from the cerebellum", pri:0},
+ {id:"basal", name:"Nucleus basalis", group:"sense", inner:true, paired:true, pos:[1.65,0.42,0.45], r:[0.35,0.22,0.22],
+  bird:"Beak and face touch, arriving through the trigeminal nerve and skipping the thalamus.",
+  aero:"Angle-of-attack vanes and nose pressure. Stall information arrives fast.",
+  inputs:"AoA vanes (via the brainstem)", pri:0},
+ {id:"thal", name:"Thalamus", group:"route", inner:true, paired:true, pos:[-0.4,0.2,0.26], r:[0.45,0.3,0.24],
+  bird:"The relay and gate for almost every sense on its way to the pallium.",
+  aero:"The broker layer of the brain's publish/subscribe stream: topics, partitions and gating. Congestion is sensed and rerouted here.",
+  inputs:"All senses except smell and beak touch", pri:"R"},
+ {id:"hypo", name:"Hypothalamus", group:"route", inner:true, paired:false, pos:[0.05,-0.28,0], r:[0.38,0.2,0.3],
+  bird:"Homeostasis, hormones and seasonal drives such as breeding and migration.",
+  aero:"Power, temperature and fuel balance. Reproductive and migratory circuits are disabled and daylight has no route in. Any activity in those circuits raises a Comoverlay alarm.",
+  inputs:"Internal state sensors", pri:1},
+ {id:"mod", name:"Modulator nuclei", group:"route", inner:true, paired:false, pos:[-0.95,-0.38,0], r:[0.18,0.18,0.18],
+  bird:"The sources of dopamine (reward prediction) and noradrenaline (alertness).",
+  aero:"Broadcast topics every chip subscribes to, tuning gain, learning rate and urgency. Clamped and logged. They can shift priority but never authorise an action.",
+  inputs:"Whole-brain state", pri:"R"},
+ {id:"tec", name:"Optic tectum", group:"sense", paired:true, pos:[-0.4,-0.25,0.85], r:[0.62,0.45,0.36],
+  bird:"A live 3D map of the surroundings. Detects looming objects, computes time to collision and triggers escape before the cerebrum knows.",
+  aero:"GPWS, TAWS and TCAS land here alongside the cameras. A fast path to the brainstem handles pull-up and evasion.",
+  inputs:"Cameras, GPWS, TAWS, TCAS", pri:0},
+ {id:"cbl", name:"Cerebellum", group:"act", paired:false, pos:[-2.15,0.7,0], r:[0.78,0.92,0.72], ridged:true,
+  bird:"Balance, optic flow and limb position meet here. It fine-tunes every movement.",
+  aero:"The flight control loop. Compares commanded with actual wing position and corrects the difference. Runs on the essential bus and is always on.",
+  inputs:"IMU, optic-flow cameras, actuator feedback", pri:0},
+ {id:"stem", name:"Brainstem", group:"body", paired:false, tube:{from:[-0.9,-0.35,0], to:[-2.45,-1.65,0], r0:0.55, r1:0.36},
+  bird:"Entry point for the cranial nerves: hearing, balance, taste and face touch. Home of fast reflexes.",
+  aero:"Main sensor ingress: microphones, IMU, AoA and the fuel gauges (the bird's sense of taste). The reflex layer runs here on fixed, deterministic paths.",
+  inputs:"Microphone, AoA vanes, fuel gauges", pri:0},
+ {id:"cord", name:"Spinal cord", group:"body", paired:false, tube:{from:[-2.45,-1.65,0], to:[-3.7,-3.0,0], r0:0.36, r1:0.22},
+  bird:"Body sense in, movement out.",
+  aero:"The body bus to wings, flaps, tail, gear and skin pads, with a feedback loop on every movement. Also the inputs bus to the FMS, Comoverlay and FlightGPT.",
+  inputs:"Pressure pads, actuator feedback", pri:0}
+];
+
+var SENSORS = [
+ {id:"baro",  name:"Barometer",        pos:[4.0,1.35,0.45], end:[2.95,0.58,0.28], to:"olf",  pri:1, shape:"cyl", d:"Static pressure, giving altitude."},
+ {id:"pitot", name:"Pitot",            pos:[4.15,0.85,0.55],end:[3.05,0.48,0.26], to:"olf",  pri:0, shape:"cyl", d:"Airspeed. Flight-critical, so P0."},
+ {id:"odour", name:"Odours",           pos:[4.0,0.35,0.5],  end:[2.95,0.4,0.28],  to:"olf",  pri:1, shape:"cyl", d:"Smoke, fumes and fuel vapour. Smoke escalates to P0."},
+ {id:"camF",  name:"Focused camera",   pos:[2.9,-1.25,2.0], end:[-0.15,-0.3,1.15],to:"tec",  pri:1, shape:"cam", d:"Narrow-field recognition camera, feeding the tectum and entopallium."},
+ {id:"camW",  name:"Wide-angle camera",pos:[2.4,-2.0,1.75], end:[-0.5,-0.5,1.15], to:"tec",  pri:1, shape:"cam", d:"Wide-field camera. Its optic flow also feeds the cerebellum for stability."},
+ {id:"aoa1",  name:"AoA vane",         pos:[1.6,-2.4,1.35], end:[-1.35,-0.85,0.45],to:"stem", pri:0, shape:"disc",d:"Angle of attack: the stall sense, routed on to the nucleus basalis."},
+ {id:"aoa2",  name:"AoA vane",         pos:[0.8,-2.75,1.65],end:[-1.5,-1.0,0.43], to:"stem", pri:0, shape:"disc",d:"Second angle-of-attack vane, for cross-checking."},
+ {id:"mic",   name:"Microphone",       pos:[-0.3,-2.85,1.95],end:[-1.7,-1.15,0.4],to:"stem", pri:1, shape:"mic", d:"Engine and airframe acoustics; crew voice for FlightGPT."},
+ {id:"fuel",  name:"Fuel gauges",      pos:[-1.4,-3.25,1.65],end:[-1.95,-1.3,0.36],to:"stem",pri:1, shape:"box", d:"The bird's sense of taste: fuel quality, contamination and quantity."},
+ {id:"press", name:"Pressure pads",    pos:[-1.6,-3.5,-1.6],end:[-3.05,-2.35,-0.22],to:"cord",pri:1, shape:"pad", d:"Skin pressure and feather strain, carried up the cord."},
+ {id:"gpws",  name:"GPWS",             pos:[1.1,-2.6,-1.45],end:[-0.3,-0.4,-1.15],to:"tec",  pri:0, shape:"box", d:"Ground proximity warning, laid onto the tectum's map."},
+ {id:"taws",  name:"TAWS",             pos:[1.8,-2.15,-1.85],end:[-0.15,-0.3,-1.15],to:"tec", pri:0, shape:"box", d:"Terrain awareness: the newer standard that includes GPWS."},
+ {id:"tcas",  name:"TCAS",             pos:[0.3,-2.95,-1.75],end:[-0.55,-0.5,-1.15],to:"tec", pri:0, shape:"box", d:"Traffic collision avoidance. Works like the tectum's looming detection."},
+ {id:"fms",   name:"Flight management system", pos:[-3.8,2.9,0.6], end:[-0.6,1.86,0.2], to:"hip", pri:1, shape:"box", arc:true, d:"Navigation memory. Plugs into the hippocampus at the top of the cerebrum."},
+ {id:"flaps", name:"Wing and flap actuators", pos:[-4.9,-4.0,0.7], end:[-3.65,-2.95,0.15], to:"cord", pri:0, shape:"box", out:true, d:"Movement out, position feedback back in. The commanded-vs-actual gap feeds Comoverlay."},
+ {id:"como",  name:"Comoverlay Adviser",pos:[-3.1,-3.95,1.9],end:[-3.25,-2.55,0.2],to:"cord", pri:2, shape:"screen", d:"Compares expected with real across every topic. Advises; it never commands."},
+ {id:"h2b",   name:"FlightGPT (Human 2 Bird)", pos:[-2.3,-4.05,-1.8], end:[-3.0,-2.3,-0.2], to:"cord", pri:2, shape:"screen", d:"Language layer between crew and bird. Its requests go to a motor request topic for approval."}
+];
+
+var MODES = {
+  none:{},
+  cruise:{cbl:.55,hip:.75,ncl:.6,thal:.5,stem:.4,cord:.35,mod:.25},
+  approach:{cbl:.9,tec:.8,ento:.75,arco:.8,stem:.75,cord:.7,basal:.7,hip:.5,thal:.6},
+  tcas:{tec:1,stem:1,cord:.9,arco:.9,mod:1,cbl:.8,thal:.5},
+  maint:{_half:true}
+};
+var MODE_TEXT = {
+  none:"No activity shown.",
+  cruise:"Cruise: navigation memory (hippocampus), the flight control loop (cerebellum) and planning (NCL) carry most of the load.",
+  approach:"Approach: vision, the tectum's space map, stall sensing and motor output all rise as the bird lines up with the runway.",
+  tcas:"Traffic alert: the tectum detects a closing aircraft and fires the fast path down the brainstem and cord. Modulators raise urgency. The cerebrum is told afterwards.",
+  maint:"Maintenance: like a frigatebird sleeping one hemisphere at a time, the left side is offline while the graph database reorganises its routes. The right side stays awake."
+};
+
+/* ---------- scene ---------- */
+var stage = document.getElementById("stage");
+var renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setClearColor(0xf4f1ea,1);
+stage.appendChild(renderer.domElement);
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(38,1,0.1,200);
+var controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 4; controls.maxDistance = 30;
+var TARGET = new THREE.Vector3(0.2,-0.6,0);
+controls.target.copy(TARGET);
+camera.position.set(0.2,-0.2,17.5);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0xb8ad98,0.9));
+var dl = new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(5,8,6); scene.add(dl);
+var dl2 = new THREE.DirectionalLight(0xffffff,0.3); dl2.position.set(-6,-3,-5); scene.add(dl2);
+
+var labelLayer = document.createElement("div");
+labelLayer.style.cssText="position:absolute;inset:0;pointer-events:none;overflow:hidden";
+stage.appendChild(labelLayer);
+
+var regionMeshes = []; // all pickable meshes
+var regionById = {};   // id -> {def, meshes:[], label}
+var sensorById = {};
+var wireMeshes = [];
+
+function ellipsoid(def, side){
+  var g = new THREE.SphereGeometry(1,48,32);
+  if (def.ridged){
+    var p = g.attributes.position, v = new THREE.Vector3();
+    for (var i=0;i<p.count;i++){
+      v.fromBufferAttribute(p,i);
+      var a = Math.atan2(v.y, v.x);
+      var k = 1 + 0.035*Math.sin(a*18);
+      p.setXYZ(i, v.x*k, v.y*k, v.z);
+    }
+    g.computeVertexNormals();
+  }
+  var m = new THREE.Mesh(g, makeMat(def));
+  m.scale.set(def.r[0],def.r[1],def.r[2]);
+  m.position.set(def.pos[0],def.pos[1],def.paired?def.pos[2]*side:def.pos[2]);
+  if (def.rotZ) m.rotation.z = def.rotZ;
+  return m;
+}
+function tubeMesh(def){
+  var a = new THREE.Vector3().fromArray(def.tube.from), b = new THREE.Vector3().fromArray(def.tube.to);
+  var len = a.distanceTo(b);
+  var g = new THREE.CylinderGeometry(def.tube.r0, def.tube.r1, len, 40, 1, false);
+  var m = new THREE.Mesh(g, makeMat(def));
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), a.clone().sub(b).normalize());
+  return m;
+}
+function makeMat(def){
+  var c = GROUPS[def.group].col;
+  return new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:0, roughness:0.75, metalness:0.05,
+    transparent:true, opacity: def.shell?0.16:1, depthWrite: !def.shell});
+}
+
+REGIONS.forEach(function(def){
+  var entry = {def:def, meshes:[]};
+  var sides = def.paired ? [1,-1] : [1];
+  sides.forEach(function(s){
+    var m = def.tube ? tubeMesh(def) : ellipsoid(def, s);
+    m.userData = {kind:"region", id:def.id, side:s};
+    if (def.shell) m.renderOrder = 10;
+    scene.add(m); entry.meshes.push(m); regionMeshes.push(m);
+  });
+  var lb = document.createElement("div"); lb.className="lbl"; lb.textContent=def.name;
+  labelLayer.appendChild(lb); entry.label = lb;
+  regionById[def.id] = entry;
+});
+
+/* olfactory nose tip texture ring for character */
+/* sensors and wires */
+function sensorMesh(s){
+  var mat = new THREE.MeshStandardMaterial({color:0xdedad0, roughness:0.6, metalness:0.15});
+  var g;
+  switch(s.shape){
+    case "cyl": g = new THREE.CylinderGeometry(0.13,0.13,0.6,20); break;
+    case "cam": g = new THREE.BoxGeometry(0.8,0.42,0.42); break;
+    case "disc": g = new THREE.CylinderGeometry(0.28,0.28,0.06,28); break;
+    case "mic": g = new THREE.SphereGeometry(0.28,24,16); break;
+    case "pad": g = new THREE.BoxGeometry(0.7,0.05,0.45); break;
+    case "screen": g = new THREE.BoxGeometry(0.85,0.55,0.08); break;
+    default: g = new THREE.BoxGeometry(0.5,0.38,0.2);
+  }
+  var m = new THREE.Mesh(g, mat);
+  m.position.fromArray(s.pos);
+  if (s.shape==="cyl") m.rotation.z = Math.PI/2;
+  if (s.shape==="disc") m.rotation.x = Math.PI/2;
+  if (s.shape==="cam"){ var lens = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.14,24), new THREE.MeshStandardMaterial({color:0x2f6fae,roughness:.3}));
+    lens.rotation.z=Math.PI/2; lens.position.x=0.46; m.add(lens); }
+  if (s.shape==="screen"){ m.lookAt(camera.position.clone().setY(s.pos[1])); }
+  m.userData = {kind:"sensor", id:s.id};
+  return m;
+}
+SENSORS.forEach(function(s){
+  var m = sensorMesh(s); scene.add(m); regionMeshes.push(m);
+  var a = new THREE.Vector3().fromArray(s.pos), b = new THREE.Vector3().fromArray(s.end);
+  var mid = a.clone().add(b).multiplyScalar(0.5);
+  if (s.arc) mid.set(-2.6,3.6,0.5); else mid.y -= 0.5;
+  var curve = new THREE.CatmullRomCurve3([a, mid, b]);
+  var col = PRI[s.pri].hex;
+  var w = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, s.arc?0.07:0.045, 8, false),
+    new THREE.MeshStandardMaterial({color:col, emissive:col, emissiveIntensity:0.05, roughness:0.6}));
+  w.userData = {kind:"wire", id:s.id, to:s.to};
+  scene.add(w); wireMeshes.push(w);
+  if (s.out){ // feedback return line
+    var c2 = new THREE.CatmullRomCurve3([b.clone().add(new THREE.Vector3(0,0,-0.2)), mid.clone().add(new THREE.Vector3(0.3,-0.4,-0.3)), a.clone().add(new THREE.Vector3(0,0,-0.2))]);
+    var w2 = new THREE.Mesh(new THREE.TubeGeometry(c2,48,0.03,8,false), new THREE.MeshStandardMaterial({color:0x6aa53a,emissive:0x6aa53a,emissiveIntensity:0.05}));
+    w2.userData = {kind:"wire", id:s.id, to:s.to}; scene.add(w2); wireMeshes.push(w2);
+  }
+  var lb = document.createElement("div"); lb.className="lbl sensor"; lb.textContent=s.name; labelLayer.appendChild(lb);
+  sensorById[s.id] = {def:s, mesh:m, label:lb};
+});
+
+/* ---------- UI state ---------- */
+var state = {xray:true, labels:true, wires:true, spin:false, mode:"none", sel:null};
+var panelBody = document.getElementById("panelBody"), pTitle=document.getElementById("pTitle"), pSub=document.getElementById("pSub");
+
+function priPill(p){ if (p===null||p===undefined) return ""; var x=PRI[p]; return '<span class="pill '+x.c+'">'+x.t+'</span>'; }
+function hex(c){ return "#"+("000000"+c.toString(16)).slice(-6); }
+
+function showOverview(){
+  pTitle.textContent="Overview"; pSub.textContent="A machine copy of a bird's brain, built from Neuronet chips";
+  var h = '<p>Each part of the brain does the job it does in a real bird, with aircraft sensors plugged in where the bird\'s senses would be. Signals travel as a publish/subscribe stream, and flight-critical P0 traffic always gets through first.</p>';
+  h += '<h4>Regions by role</h4><div class="legend">';
+  ["sense","think","act","route","body"].forEach(function(k){ h+='<div><span class="dot" style="background:'+hex(GROUPS[k].col)+'"></span>'+GROUPS[k].name+'</div>'; });
+  h += '</div><h4>Wiring by priority</h4><div class="legend">';
+  [0,1,2].forEach(function(k){ h+='<div><span class="swatch" style="background:'+hex(PRI[k].hex)+'"></span>'+PRI[k].t+'</div>'; });
+  h += '</div><h4>Regions</h4><div id="list">';
+  REGIONS.forEach(function(r){ h+='<div class="item" data-id="'+r.id+'"><span class="dot" style="background:'+hex(GROUPS[r.group].col)+'"></span>'+r.name+'</div>'; });
+  h += '</div><h4>Activity</h4><p>'+MODE_TEXT[state.mode]+'</p>';
+  panelBody.innerHTML = h;
+  panelBody.querySelectorAll(".item").forEach(function(el){ el.onclick=function(){ select(el.getAttribute("data-id")); }; });
+}
+function showRegion(id){
+  var d = regionById[id].def;
+  pTitle.textContent = d.name; pSub.textContent = GROUPS[d.group].name;
+  var h = priPill(d.pri) + (d.note?'<span class="pill" style="background:#999">'+d.note+'</span>':'');
+  h += '<h4>In a real bird</h4><p>'+d.bird+'</p><h4>In the Aeromech</h4><p>'+d.aero+'</p><h4>Inputs</h4><p>'+d.inputs+'</p>';
+  var wired = SENSORS.filter(function(s){return s.to===id;});
+  if (wired.length){ h+='<h4>Wired sensors</h4><p>'+wired.map(function(s){return s.name;}).join(", ")+'</p>'; }
+  h += '<p style="margin-top:12px"><button id="back">All regions</button></p>';
+  panelBody.innerHTML = h; document.getElementById("back").onclick=function(){ select(null); };
+}
+function showSensor(id){
+  var s = sensorById[id].def, r = regionById[s.to].def;
+  pTitle.textContent = s.name; pSub.textContent = (s.out?"Output to ":"Input to ")+r.name;
+  var h = priPill(s.pri)+'<h4>What it does</h4><p>'+s.d+'</p><h4>Enters at</h4><p>'+r.name+'</p>';
+  h += '<p style="margin-top:12px"><button id="goR">Show '+r.name+'</button> <button id="back">All regions</button></p>';
+  panelBody.innerHTML = h;
+  document.getElementById("back").onclick=function(){ select(null); };
+  document.getElementById("goR").onclick=function(){ select(s.to); };
+}
+function showChip(){
+  state.sel = null;
+  pTitle.textContent="Detail A: Neuronet V1"; pSub.textContent="Neuronet processor · NTS";
+  panelBody.innerHTML =
+   '<div id="chip"><div class="cache">CACHE</div><div>CPU / GPU / NN</div><div class="ps">PUB · SUB</div>'+
+   '<div>RAM</div><div>SSD · ACTIONS</div><div>ROUTES</div><div>PRIORITY 0 · 1 · 2 · 3</div></div>'+
+   '<p>Each chip stands in for about a million neurons, so roughly 3,000 chips make a parrot-sized brain of 3 billion neurons. Real neuromorphic chips such as Intel\'s Loihi 2 already hold a million neurons each.</p>'+
+   '<h4>On every chip</h4><p>Local memory and actions, a routing table with priority classes 0 to 3, a cache, and publish/subscribe ports for data collection and retrieval.</p>'+
+   '<h4>Addressing</h4><p>Region.Area.Cluster.Neuron, for example CBL.VEST.03.0412 (cerebellum, vestibular area, cluster 3, neuron 412).</p>'+
+   '<h4>Power</h4><p>A dedicated 5V engine with battery backup. P0 regions run on a protected essential bus.</p>'+
+   '<h4>Governance</h4><p>The brain can read its own routing tables but never change them. Changes are signed, versioned and logged, and P0 changes need human approval.</p>'+
+   '<p style="margin-top:12px"><button id="back">All regions</button></p>';
+  document.getElementById("back").onclick=function(){ select(null); };
+  refreshLabels();
+}
+
+function select(id){
+  state.sel = id;
+  if (!id) showOverview();
+  else if (regionById[id]) showRegion(id);
+  else if (sensorById[id]) showSensor(id);
+  refreshLabels();
+}
+function refreshLabels(){
+  Object.keys(regionById).forEach(function(k){ regionById[k].label.classList.toggle("sel", state.sel===k); });
+  Object.keys(sensorById).forEach(function(k){ sensorById[k].label.classList.toggle("sel", state.sel===k); });
+  panelBody.querySelectorAll(".item").forEach(function(el){ el.classList.toggle("sel", el.getAttribute("data-id")===state.sel); });
+}
+
+/* buttons */
+function group(sel, attr, fn){
+  var btns = document.querySelectorAll(sel);
+  btns.forEach(function(b){ b.onclick=function(){ btns.forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); fn(b.getAttribute(attr)); }; });
+}
+var VIEWS = { side:[0,0.4,17.5], threeq:[9,5.5,11], top:[0,16,0.01], front:[15,0.5,0], under:[2,-13,6] };
+var camGoal = null;
+group("[data-view]","data-view",function(v){ var o=VIEWS[v]; camGoal = TARGET.clone().add(new THREE.Vector3(o[0],o[1],o[2])); controls.target.copy(TARGET); });
+group("[data-mode]","data-mode",function(m){ state.mode=m; if(!state.sel) showOverview(); });
+function toggle(id,key,after){ var b=document.getElementById(id); b.onclick=function(){ state[key]=!state[key]; b.classList.toggle("on",state[key]); if(after) after(); }; }
+toggle("tXray","xray",applyXray);
+toggle("tLabels","labels");
+toggle("tWires","wires",function(){ wireMeshes.forEach(function(w){w.visible=state.wires;}); });
+toggle("tSpin","spin",function(){ controls.autoRotate=state.spin; controls.autoRotateSpeed=1.2; });
+document.getElementById("tChip").onclick=showChip;
+
+function applyXray(){
+  regionById.pal.meshes.forEach(function(m){ m.material.opacity = state.xray?0.16:1; m.material.depthWrite=!state.xray; m.material.needsUpdate=true; });
+  REGIONS.forEach(function(r){ if(r.inner) regionById[r.id].meshes.forEach(function(m){ m.visible = state.xray; }); });
+}
+
+/* picking */
+var ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), downAt=null;
+renderer.domElement.addEventListener("pointerdown",function(e){ downAt=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener("pointerup",function(e){
+  if (!downAt || Math.hypot(e.clientX-downAt[0], e.clientY-downAt[1])>5) return;
+  var hit = pick(e); select(hit);
+});
+renderer.domElement.addEventListener("pointermove",function(e){ renderer.domElement.style.cursor = pick(e)?"pointer":"grab"; });
+function pick(e){
+  var r = renderer.domElement.getBoundingClientRect();
+  ptr.x = ((e.clientX-r.left)/r.width)*2-1; ptr.y = -((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(ptr,camera);
+  var hits = ray.intersectObjects(regionMeshes.filter(function(m){return m.visible;}), false);
+  if (!hits.length) return null;
+  if (state.xray){ for (var i=0;i<hits.length;i++){ if (hits[i].object.userData.id!=="pal") return hits[i].object.userData.id; } }
+  return hits[0].object.userData.id;
+}
+
+/* resize */
+function resize(){
+  var w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w,h); camera.aspect=w/h;
+  var off = w>760 ? 177 : 0, offY = w>760 ? 0 : Math.round(h*0.2);
+  camera.setViewOffset(w,h,off,offY,w,h); camera.updateProjectionMatrix();
+}
+window.addEventListener("resize",resize); resize();
+
+/* labels */
+var tmp = new THREE.Vector3();
+function placeLabel(el, pos, visible){
+  if (!visible){ el.style.display="none"; return; }
+  tmp.copy(pos).project(camera);
+  if (tmp.z>1){ el.style.display="none"; return; }
+  el.style.display="block";
+  el.style.left = ((tmp.x+1)/2*stage.clientWidth)+"px";
+  el.style.top = ((1-tmp.y)/2*stage.clientHeight)+"px";
+}
+
+/* animate */
+var clock = new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  var t = clock.getElapsedTime();
+  if (camGoal){ camera.position.lerp(camGoal,0.08); if (camera.position.distanceTo(camGoal)<0.02) camGoal=null; }
+  controls.update();
+
+  var mode = MODES[state.mode];
+  REGIONS.forEach(function(r){
+    regionById[r.id].meshes.forEach(function(m){
+      var a = 0;
+      if (mode._half) a = (m.userData.side===-1 || r.paired===false) ? 0.45 : 0;
+      else if (mode[r.id]) a = mode[r.id]*(0.55+0.45*Math.sin(t*3+(r.id.length)));
+      if (state.sel===r.id) a = Math.max(a, 0.45+0.15*Math.sin(t*4));
+      var asleep = mode._half && m.userData.side===1 && r.paired;
+      m.material.emissiveIntensity = a*0.6;
+      if (!r.shell) m.material.opacity = asleep ? 0.35 : 1;
+    });
+  });
+  wireMeshes.forEach(function(w){
+    var on = state.sel && (w.userData.id===state.sel || w.userData.to===state.sel);
+    w.material.emissiveIntensity = on ? 0.5+0.3*Math.sin(t*5) : 0.05;
+  });
+  Object.keys(sensorById).forEach(function(k){
+    var s = sensorById[k]; s.mesh.material.emissive = s.mesh.material.emissive || new THREE.Color();
+    s.mesh.material.emissive.setHex(state.sel===k?0x555555:0x000000);
+  });
+
+  REGIONS.forEach(function(r){
+    var e = regionById[r.id], m = e.meshes[0];
+    var vis = state.labels && m.visible && (!r.inner || state.xray);
+    var p = m.position.clone();
+    if (r.shell) p.y += r.r[1]*0.95;
+    placeLabel(e.label, p, vis);
+  });
+  Object.keys(sensorById).forEach(function(k){
+    var s = sensorById[k]; placeLabel(s.label, s.mesh.position.clone().add(new THREE.Vector3(0,0.42,0)), state.labels && state.wires);
+    s.mesh.visible = state.wires;
+  });
+
+  renderer.render(scene,camera);
+}
+applyXray();
+showOverview();
+animate();
+})();
+</script>
+</body>
+</html>
