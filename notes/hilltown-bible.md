@@ -174,7 +174,14 @@ Added by the Gazette:
     - Owl: night and fog, and silent running over the town.
     - Eagle: climb and thermals, and authority in the flock.
     - Albatross: long-range economy, gliding for days. Part of why the HNBPS
-      eats less. Captain Hale's "It just hasn't met a pigeon"
+      eats less.
+    When they disagree, the order is:
+    1. Safety first, always.
+    2. The limiters cut off the extreme choices before anyone has to decide.
+    3. Where two parts of the brain still disagree, the pilot decides.
+    4. The Comoverlay Adviser warns and advises on the best course of action.
+       It never dictates. (Hence its log: "Deviation noted. Deferred to crew.
+       Crew deferred to bird.") Captain Hale's "It just hasn't met a pigeon"
     now reads both ways.
   - The engine: the High-Nutrition Bypass Propulsion Engine (HNBPE, drawn on
     the 2025 top profile) gives way to the High-Nutrition Bypass Propulsion
@@ -184,8 +191,6 @@ Added by the Gazette:
 
 ## Open questions
 
-- What happens when two birds disagree (the hawk wants to land, the swift
-  wants to stay up)? Who arbitrates: the Adviser, the limits, or the crew?
 
 ## Threads to pick up
 
