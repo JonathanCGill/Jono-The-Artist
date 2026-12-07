@@ -20,7 +20,7 @@
       <span class="m-kicker">{{ m.kicker }}</span>
       <h1 class="m-display">{{ m.name }}</h1>
     </div>
-    <p class="m-lead">{{ m.standfirst }}</p>
+    <p class="m-lead">{{ m.standfirst | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }}</p>
   </section>
 
   {%- for v in m.models %}

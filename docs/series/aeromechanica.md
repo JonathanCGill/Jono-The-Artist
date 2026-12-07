@@ -7,10 +7,10 @@ blurb: "Creatures fitted with the airframes of real aircraft. A small war fought
 see_also: { name: "See also: Hill Town, home of Hill Town International Airport, where Aeromechanica builds its aircraft", url: "/Hilltown/" }
 next: { name: "Rurban", url: "/series/rurban/" }
 models3d:
-  - { label: "The aircraft", name: "Chocolatus in 3D", url: "/aeromechanica/#m-3d-chocolatus" }
+  - { label: "The aircraft", name: "ChocHolatus in 3D", url: "/aeromechanica/#m-3d-chocholatus" }
   - { label: "The brain", name: "Cerebrum Aeromechanicum in 3D", url: "/aeromechanica/#m-3d-cerebrum" }
 sheets_title: "The ChocHolatus drawing set"
-sheets_lead: "The working drawings for the ChocHolatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. Each sheet links to its 3D model: Sheets 1 to 4 to the Chocolatus at the matching view, Sheet 5 to the brain."
+sheets_lead: "The working drawings for the ChocHolatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. Each sheet links to its 3D model: Sheets 1 to 4 to the ChocHolatus at the matching view, Sheet 5 to the brain."
 sheets:
   - title: "ChocHolatus, Sheet 1: Plan View (Top)"
     slug: "chocholatus-sheet-1"

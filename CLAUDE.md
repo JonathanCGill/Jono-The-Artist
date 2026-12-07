@@ -106,7 +106,7 @@ Aeromechanica uses it for the ChocHolatus sheets. ChocHolatus has a capital H, w
 and 3D templates and the viewer show in mauve (`.m-choch`); alt text, the
 catalogue and the CSV carry the capital without the colour. Each sheet links to its model
 on the 3D page, `docs/aeromechanica/index.md` (`template: model3d.html`), which
-holds both models (the Chocolatus and Cerebrum Aeromechanicum) as a `models`
+holds both models (the ChocHolatus and Cerebrum Aeromechanicum) as a `models`
 list. Sheets 1 to 4 link to `/aeromechanica/#view=top&livery=autumn` and so on
 (`view`: q, top, front, side or low; `livery`: autumn or spring): the page
 passes that hash to the first model, which turns to the view. Sheet 5 links

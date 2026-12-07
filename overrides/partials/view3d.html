@@ -9,13 +9,13 @@
 <section class="m-rule m-3d" aria-labelledby="{{ hid }}">
   <div class="m-wrap">
     <div class="m-3d__head">
-      <h2 class="m-h2" id="{{ hid }}">{{ v.heading or '3D view' }}</h2>
+      <h2 class="m-h2" id="{{ hid }}">{{ (v.heading or '3D view') | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }}</h2>
       {%- if v.page %}
       <a class="m-3d__open" href="{{ v.page }}" target="_blank" rel="noopener">Open in its own tab →</a>
       {%- endif %}
     </div>
     {%- if v.lead %}
-    <p class="m-3d__lead">{{ v.lead }}</p>
+    <p class="m-3d__lead">{{ v.lead | replace('ChocHolatus', 'Choc<span class="m-choch">H</span>olatus') }}</p>
     {%- endif %}
     <iframe class="m-3d__frame" src="{{ v.src }}" title="{{ v.title }}" loading="lazy"></iframe>
   </div>
