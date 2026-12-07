@@ -6,46 +6,57 @@ name: "Aeromechanica"
 blurb: "Creatures fitted with the airframes of real aircraft. A small war fought by birds, beetles and hornets, the Allied ones built at Hill Town and the Axis ones by Aeromechanik GmbH, and a cocoa-powered airliner built at Hill Town after the war. Half engineering, half nonsense, all impractical."
 see_also: { name: "See also: Hill Town, home of Hill Town International Airport, where Aeromechanica builds its aircraft", url: "/Hilltown/" }
 next: { name: "Rurban", url: "/series/rurban/" }
-view3d: { src: "/aeromechanica/aeromechanica-3d.html", title: "Aeromechanica Chocolatus 3D massing model", page: "/aeromechanica/" }
+models3d:
+  - { label: "The aircraft", name: "Chocolatus in 3D", url: "/aeromechanica/#m-3d-chocolatus" }
+  - { label: "The brain", name: "Cerebrum Aeromechanicum in 3D", url: "/aeromechanica/#m-3d-cerebrum" }
 sheets_title: "The Chocholatus drawing set"
-sheets_lead: "The working drawings for the Chocholatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. The 3D model further down is built from them: each sheet opens the model at the matching view."
+sheets_lead: "The working drawings for the Chocholatus V2.40, from the Aeromechanica PLC drawing office at Hill Town Airport. Each sheet links to its 3D model: Sheets 1 to 4 to the Chocolatus at the matching view, Sheet 5 to the brain."
 sheets:
   - title: "Chocholatus, Sheet 1: Plan View (Top)"
     slug: "chocholatus-sheet-1"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%201.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%201.jpg"
     w: 3195
     h: 2225
     alt: "Aeromechanica Chocholatus Sheet 1, plan view from above in autumn livery: the fuselage, the right wing dimensioned as brachium, antebrachium and manus, the retrices, and a crimson title block with length 53.28 m and Rev A wingspan 120.96 m"
-    meta: "Watercolour & Ink · Paper · 2026"
+    meta: "A2 · Watercolour & Ink · 300gsm Hot Press · 2026"
     note: "Plan from above, autumn livery. The wingspan was revised from 207.4 m to 120.96 m."
-    view3d: { view: "top", livery: "autumn", label: "Top view" }
+    view3d: { url: "/aeromechanica/#view=top&livery=autumn", label: "Top view" }
   - title: "Chocholatus, Sheet 2: Front and Back"
     slug: "chocholatus-sheet-2"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%202.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%202.jpg"
     w: 3226
     h: 2112
     alt: "Aeromechanica Chocholatus Sheet 2, front and back elevations in spring livery, with the retrices preening and chilling, and the landing gear variants for asphalt, water and trees"
-    meta: "Watercolour & Ink · Paper · 2026"
+    meta: "A2 · Watercolour & Ink · 300gsm Hot Press · 2026"
     note: "Front and back, spring livery. Landing gear for asphalt, water and trees."
-    view3d: { view: "front", livery: "spring", label: "Front view" }
+    view3d: { url: "/aeromechanica/#view=front&livery=spring", label: "Front view" }
   - title: "Chocholatus, Sheet 3: Side and Engine"
     slug: "chocholatus-sheet-3"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%203.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%203.jpg"
     w: 3189
     h: 2281
     alt: "Aeromechanica Chocholatus Sheet 3, side elevation in summer livery above a winter-livery cutaway of cockpit, cabin, fuel storage and cargo holds, with Detail A, the high-nutrition bypass propulsion system"
-    meta: "Watercolour & Ink · Paper · 2026"
+    meta: "A2 · Watercolour & Ink · 300gsm Hot Press · 2026"
     note: "Side elevation in summer livery, the winter-livery cutaway, and Detail A: the high-nutrition bypass propulsion system."
-    view3d: { view: "side", label: "Side view" }
+    view3d: { url: "/aeromechanica/#view=side", label: "Side view" }
   - title: "Chocholatus, Sheet 4: Avionics"
     slug: "chocholatus-sheet-4"
-    src: "/watercolours/Aeromechanica%20Chochalatus%20Sheet%204.jpg"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%204.jpg"
     w: 3317
     h: 2240
     alt: "Aeromechanica Chocholatus Sheet 4, avionics: the fibre and electrical network through the fuselage and wing, the FlightGPT data room, and a table of neural net activity by flight phase"
-    meta: "Watercolour & Ink · Paper · 2026"
+    meta: "A2 · Watercolour & Ink · 300gsm Hot Press · 2026"
     note: "Flight management, flight controls, FlightGPT and Comoverlay. The network runs from the radome to every feather."
-    view3d: { view: "top", label: "Top view" }
+    view3d: { url: "/aeromechanica/#view=top", label: "Top view" }
+  - title: "Chocholatus, Sheet 5: Cerebrum Aeromechanicum, Neural Architecture Mk II"
+    slug: "chocholatus-sheet-5"
+    src: "/watercolours/Aeromechanica%20Chocholatus%20Sheet%205.jpg"
+    w: 2641
+    h: 1905
+    alt: "Aeromechanica Chocholatus Sheet 5, Cerebrum Aeromechanicum: the neural architecture of the Aeromechanica brain, built from Neuronet processor chips wired to cameras, microphones, pitot tubes and touch pads, with the Comoverlay Adviser overseeing it"
+    meta: "A2 · Watercolour & Ink · 300gsm Hot Press · 2026"
+    view3d: { url: "/aeromechanica/#m-3d-cerebrum", label: "The brain" }
+    note: "The Aeromechanica brain is a machine copy of a bird's, built from Neuronet processor chips that each stand in for about a million neurons, with memory, actions, routes and priorities on every chip. Cameras, microphones, pitot tubes and touch pads plug in where a bird's senses would, collision warnings land in the tectum alongside vision, and signals travel as a publish/subscribe stream in which flight-critical P0 traffic always gets through first. Overseeing it all, the Comoverlay Adviser compares what the bird is doing with what it should be doing, and leaves the serious decisions to humans."
 works_title: "The aircraft"
 works:
   - title: "Avis Aeromechanica Chocolatus"

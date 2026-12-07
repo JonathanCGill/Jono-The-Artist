@@ -63,6 +63,4 @@ The flagship, [Aeromechanica Musculus](../series/aeromechanica.md), was built he
 
 ## 3D view
 
-<iframe class="m-3d__frame" src="/aeromechanica/aeromechanica-3d.html" title="Aeromechanica Chocolatus 3D massing model" loading="lazy"></iframe>
-
-[Open the 3D view on its own page](../aeromechanica/index.md)
+The Chocolatus and its brain, Cerebrum Aeromechanicum, are both modelled in 3D: [Aeromechanica in 3D](../aeromechanica/index.md).

@@ -4,9 +4,9 @@
   work opens the full-screen viewer (javascripts/viewer.js), which reads the
   same list from the JSON block at the foot of the page. An optional
   see_also ({ name, url }) adds a link after the blurb, and an optional
-  view3d ({ src, title, page }) adds the "3D view" section
-  (partials/view3d.html) below the works. An optional sheets list (the
-  same fields as a work, plus view3d { view, livery, label }) adds a drawing
+  models3d (a list of { label, name, url }) adds a ruled "In 3D" row of
+  links below the works. An optional sheets list (the same fields as a work,
+  plus view3d { url, label }) adds a drawing
   set above the works, under sheets_title and sheets_lead; each sheet links
   to the matching view of the 3D model, and works_title then heads the works.
   Sheets come first in the viewer.
@@ -48,8 +48,8 @@
           <figcaption class="m-work__cap">
             <h3 class="m-work__title">{{ w.title }}</h3>
             <span class="m-work__meta">{{ w.meta }}</span>
-            {%- if w.view3d and m.view3d %}
-            <a class="m-work__3d" href="#m-3d-title" data-view="{{ w.view3d.view }}"{% if w.view3d.livery %} data-livery="{{ w.view3d.livery }}"{% endif %}>{{ w.view3d.label }} in 3D ↓</a>
+            {%- if w.view3d %}
+            <a class="m-work__3d" href="{{ w.view3d.url }}">{{ w.view3d.label }} in 3D →</a>
             {%- endif %}
           </figcaption>
         </figure>
@@ -82,8 +82,22 @@
     </div>
   </section>
 
-  {%- if m.view3d %}
-  {% set v = m.view3d %}{% include "partials/view3d.html" %}
+  {%- if m.models3d %}
+  <section class="m-rule m-3d" aria-labelledby="m-3d-title">
+    <div class="m-wrap">
+      <div class="m-3d__head">
+        <h2 class="m-h2" id="m-3d-title">In 3D</h2>
+      </div>
+      <div class="m-cells">
+        {%- for c in m.models3d %}
+        <a class="m-more__cell" href="{{ c.url }}">
+          <span class="m-more__label">{{ c.label }}</span>
+          <span class="m-more__name">{{ c.name }} →</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
   {%- endif %}
 
   <section class="m-next" aria-label="Next series">
@@ -109,8 +123,8 @@
       </div>
       <div class="m-viewer__actions">
         <a class="m-viewer__story" href="/stories/" hidden>Read the story</a>
-        {%- if m.view3d %}
-        <a class="m-viewer__3d" href="#m-3d-title" hidden>See it in 3D</a>
+        {%- if sheets %}
+        <a class="m-viewer__3d" href="/" hidden>See it in 3D</a>
         {%- endif %}
         <a class="m-viewer__enquire" href="mailto:jonathan@jonoart.co.za">Enquire →</a>
       </div>

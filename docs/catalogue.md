@@ -22,7 +22,7 @@ description: >-
     <p class="jono-catalog__lead">A working inventory of the paintings and drawings, prepared for galleries. Title, medium, support, size and year for every piece. Acrylic and Holbein Acryla Gouache on canvas, watercolour on paper and vellum. Where a detail has not been recorded it is left blank rather than guessed. Years are taken from each work's file record. Sizes given as A4, A3, A2 and A1 are standard sizes (210 × 297 mm, 297 × 420 mm, 420 × 594 mm and 594 × 841 mm). Most pieces are available as originals or prints; to enquire about a specific reference, email <a href="mailto:jonathan@jonoart.co.za">jonathan@jonoart.co.za</a>.</p>
 
     <div class="jono-catalog__meta">
-      <span class="jono-catalog__count">86 works catalogued</span>
+      <span class="jono-catalog__count">87 works catalogued</span>
       <a class="jono-catalog__dl" href="/catalogue.csv" download>Download as CSV ↓</a>
     </div>
   </div>
@@ -190,32 +190,40 @@ description: >-
       <td class="cat-ref" data-label="Ref">AM-16</td>
       <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 1: Plan View (Top)<small>Plan from above, autumn livery. Length 53.28 m, Rev A wingspan 120.96 m.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
-      <td class="cat-spec" data-label="Support">Paper</td>
-      <td class="cat-spec" data-label="Size"></td>
+      <td class="cat-spec" data-label="Support">300gsm Hot Press Paper</td>
+      <td class="cat-spec" data-label="Size">A2</td>
       <td class="cat-spec" data-label="Year">2026</td>
     </tr>
     <tr>
       <td class="cat-ref" data-label="Ref">AM-17</td>
       <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 2: Front and Back<small>Front and back elevations, spring livery, with the landing gear for asphalt, water and trees.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
-      <td class="cat-spec" data-label="Support">Paper</td>
-      <td class="cat-spec" data-label="Size"></td>
+      <td class="cat-spec" data-label="Support">300gsm Hot Press Paper</td>
+      <td class="cat-spec" data-label="Size">A2</td>
       <td class="cat-spec" data-label="Year">2026</td>
     </tr>
     <tr>
       <td class="cat-ref" data-label="Ref">AM-18</td>
       <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 3: Side and Engine<small>Side elevation in summer livery, winter-livery cutaway and Detail A, the high-nutrition bypass propulsion system.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
-      <td class="cat-spec" data-label="Support">Paper</td>
-      <td class="cat-spec" data-label="Size"></td>
+      <td class="cat-spec" data-label="Support">300gsm Hot Press Paper</td>
+      <td class="cat-spec" data-label="Size">A2</td>
       <td class="cat-spec" data-label="Year">2026</td>
     </tr>
     <tr>
       <td class="cat-ref" data-label="Ref">AM-19</td>
       <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 4: Avionics<small>Network and electrics, the FlightGPT data room and the neural net status by flight phase.</small></span></td>
       <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
-      <td class="cat-spec" data-label="Support">Paper</td>
-      <td class="cat-spec" data-label="Size"></td>
+      <td class="cat-spec" data-label="Support">300gsm Hot Press Paper</td>
+      <td class="cat-spec" data-label="Size">A2</td>
+      <td class="cat-spec" data-label="Year">2026</td>
+    </tr>
+    <tr>
+      <td class="cat-ref" data-label="Ref">AM-20</td>
+      <td data-label="Title"><span class="cat-title">Aeromechanica Chocholatus, Sheet 5: Cerebrum Aeromechanicum, Neural Architecture Mk II<small>The neural architecture: Neuronet chips, sensors, a publish/subscribe signal stream with P0 flight-critical traffic first, and the Comoverlay Adviser.</small></span></td>
+      <td class="cat-spec" data-label="Medium">Watercolour &amp; Ink</td>
+      <td class="cat-spec" data-label="Support">300gsm Hot Press Paper</td>
+      <td class="cat-spec" data-label="Size">A2</td>
       <td class="cat-spec" data-label="Year">2026</td>
     </tr>
       </tbody>

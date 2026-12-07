@@ -1,8 +1,11 @@
 {#-
   3D model page: the Modernist head (kicker, giant title, standfirst), the
   model in the "3D view" section, and ruled "more" links back into the site.
-  Front matter: name (the page's one <h1>), kicker, standfirst, view3d
-  ({ src, title }) and more (a list of { label, name, url }).
+  Front matter: name (the page's one <h1>), kicker, standfirst, models (a
+  list of { src, title, id, heading, lead, page }, one section each) and
+  more (a list of { label, name, url }). A page hash of #view=…&livery=…
+  is passed to the first model, which reads it to turn to that view; the
+  series page's sheet links use it.
 -#}
 {% extends "main.html" %}
 
@@ -20,7 +23,9 @@
     <p class="m-lead">{{ m.standfirst }}</p>
   </section>
 
-  {% set v = m.view3d %}{% include "partials/view3d.html" %}
+  {%- for v in m.models %}
+  {% include "partials/view3d.html" %}
+  {%- endfor %}
 
   <nav class="m-wrap m-3d__more" aria-label="More">
     <div class="m-cells">
@@ -33,4 +38,19 @@
     </div>
   </nav>
 </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+  (function () {
+    var h = location.hash.slice(1);
+    var f = document.querySelector('.m-3d__frame');
+    if (!f || h.indexOf('view=') === -1) return;
+    f.loading = 'eager';
+    f.setAttribute('src', f.getAttribute('src').split('#')[0] + '#' + h);
+    var t = f.closest('.m-3d').querySelector('.m-h2');
+    if (t) t.scrollIntoView();
+  })();
+</script>
 {% endblock %}
