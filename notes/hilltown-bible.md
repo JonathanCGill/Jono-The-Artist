@@ -159,7 +159,22 @@ Added by the Gazette:
     (the two FlightGPT sheets). The Mk I had limitations: it relied on
     pidgin English (one bird, the pigeon, and it shows). The Mk II has a
     range of birds in the mix: pigeon, hawk, starling, swift, owl, eagle and
-    albatross. The pigeon stayed. The hawk is the one Clive means by H. Captain Hale's "It just hasn't met a pigeon"
+    albatross. The pigeon stayed. The hawk is the one Clive means by H.
+    The principle: the best practice of each bird guides the plane's
+    thinking, combined with safety limits and mechanised navigational aids.
+    The birds decide how to fly; the limits and the aids decide how far they
+    may go. Each bird's job:
+    - Pigeon: navigation and getting home. Kept from the Mk I because it
+      always finds Hill Town.
+    - Hawk: approach and landing. Precise; sees the runway.
+    - Starling: traffic and spacing, from the murmuration: staying in the
+      flock without an instruction being issued.
+    - Swift: cruise. Stays airborne for months; flies the long legs and
+      sleeps on the wing.
+    - Owl: night and fog, and silent running over the town.
+    - Eagle: climb and thermals, and authority in the flock.
+    - Albatross: long-range economy, gliding for days. Part of why the HNBPS
+      eats less. Captain Hale's "It just hasn't met a pigeon"
     now reads both ways.
   - The engine: the High-Nutrition Bypass Propulsion Engine (HNBPE, drawn on
     the 2025 top profile) gives way to the High-Nutrition Bypass Propulsion
@@ -169,7 +184,8 @@ Added by the Gazette:
 
 ## Open questions
 
-- What does each bird in the Mk II do?
+- What happens when two birds disagree (the hawk wants to land, the swift
+  wants to stay up)? Who arbitrates: the Adviser, the limits, or the crew?
 
 ## Threads to pick up
 
