@@ -2,7 +2,10 @@
    Reads the works from the JSON block the series template writes, opens on
    a click in the grid, and keeps the open work in the URL hash so a single
    painting can be shared. Esc closes, the arrow keys step (wrapping), a
-   swipe steps on touch screens, and a click on the backdrop closes. */
+   swipe steps on touch screens, and a click on the backdrop closes.
+   A work with view3d ({ view, livery }) gets a "See it in 3D" link, as
+   does its card, which closes the viewer, turns the 3D model on the page
+   to the matching view and scrolls to it. */
 (function () {
   var dataEl = document.getElementById('m-works-data');
   var viewer = document.querySelector('.m-viewer');
@@ -18,6 +21,8 @@
   var note = viewer.querySelector('.m-viewer__note');
   var story = viewer.querySelector('.m-viewer__story');
   var enquire = viewer.querySelector('.m-viewer__enquire');
+  var see3d = viewer.querySelector('.m-viewer__3d');
+  var frame3d = document.querySelector('.m-3d__frame');
   var closeBtn = viewer.querySelector('.m-viewer__close');
   var idx = null;
   var opener = null;
@@ -46,6 +51,16 @@
     note.hidden = !w.note;
     if (w.story) story.href = w.story;
     story.hidden = !w.story;
+    if (see3d) {
+      var v = w.view3d;
+      see3d.hidden = !(v && frame3d);
+      if (v) {
+        see3d.textContent = (v.label || 'See it') + ' in 3D';
+        see3d.setAttribute('data-view', v.view);
+        if (v.livery) see3d.setAttribute('data-livery', v.livery);
+        else see3d.removeAttribute('data-livery');
+      }
+    }
     enquire.href = 'mailto:jonathan@jonoart.co.za?subject=' + encodeURIComponent('Enquiry: ' + w.title);
     setHash(w.slug);
     preload(idx + 1);
@@ -74,6 +89,30 @@
     idx = (idx + d + works.length) % works.length;
     render();
   }
+
+  // Turn the 3D model to a sheet's view: the model reads #view=…&livery=…
+  // and a change of hash alone does not reload it.
+  function show3d(el) {
+    if (!frame3d) return;
+    var hash = 'view=' + encodeURIComponent(el.getAttribute('data-view'));
+    var liv = el.getAttribute('data-livery');
+    if (liv) hash += '&livery=' + encodeURIComponent(liv);
+    var base = frame3d.getAttribute('src').split('#')[0];
+    frame3d.loading = 'eager';
+    frame3d.setAttribute('src', base + '#' + hash);
+    opener = null; // focus goes to the model, not back to the card
+    close();
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (document.getElementById('m-3d-title') || frame3d).scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+    frame3d.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('.m-work__3d, .m-viewer__3d').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!frame3d) return;
+      e.preventDefault();
+      show3d(a);
+    });
+  });
 
   document.querySelectorAll('.m-work__mat').forEach(function (btn) {
     btn.addEventListener('click', function () {
