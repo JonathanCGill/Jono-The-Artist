@@ -158,7 +158,8 @@ Added by the Gazette:
     Mk II (Sheet 5). The Mk I is the earlier bird brain coupled to FlightGPT
     (the two FlightGPT sheets). The Mk I had limitations: it relied on
     pidgin English (one bird, the pigeon, and it shows). The Mk II has a
-    range of birds in the mix. Captain Hale's "It just hasn't met a pigeon"
+    range of birds in the mix: pigeon, hawk, starling, swift, owl, eagle and
+    albatross. The pigeon stayed. The hawk is the one Clive means by H. Captain Hale's "It just hasn't met a pigeon"
     now reads both ways.
   - The engine: the High-Nutrition Bypass Propulsion Engine (HNBPE, drawn on
     the 2025 top profile) gives way to the High-Nutrition Bypass Propulsion
@@ -168,7 +169,7 @@ Added by the Gazette:
 
 ## Open questions
 
-- Which birds are in the Mk II mix?
+- What does each bird in the Mk II do?
 
 ## Threads to pick up
 
