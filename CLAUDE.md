@@ -45,6 +45,7 @@ There is no application code. The repository is content (Markdown, images), them
 │   │   ├── jono.css        # Older blueprint system (.jono-*): collection, catalogue
 │   │   └── custom.css      # Oldest system, still used by stories, essays and About
 │   ├── favicon.ico, favicon.png
+│   ├── robots.txt          # Allows all crawlers, points to sitemap.xml
 ├── overrides/
 │   ├── main.html           # Critical header CSS, preconnects, icons, OG tags, Google Analytics
 │   ├── home.html           # Full-bleed template: index, collection, catalogue, The Last Holiday story
@@ -54,6 +55,8 @@ There is no application code. The repository is content (Markdown, images), them
 │   └── partials/
 │       ├── header.html     # "Jono" + series, Stories, About nav
 │       └── logo.html       # Logo with real dimensions and meaningful alt text
+├── hooks/
+│   └── sitemap_dates.py    # Sets sitemap <lastmod> from each page's last commit
 └── .github/workflows/
     └── deploy.yml          # Builds and deploys to GitHub Pages
 ```
@@ -67,6 +70,14 @@ mkdocs build     # outputs to ./site (gitignored)
 ```
 
 The deploy workflow runs `mkdocs build` and uploads `site/` to GitHub Pages. There are no tests or linters.
+
+## Sitemap and robots.txt
+
+MkDocs writes `sitemap.xml` (and `sitemap.xml.gz`) at build time from every page,
+using `site_url`. Do not add a hand-written sitemap. `hooks/sitemap_dates.py`
+sets each page's `<lastmod>` to its source file's last commit date, which is why
+the deploy workflow checks out with `fetch-depth: 0`; a shallow clone gives wrong
+dates. `docs/robots.txt` is copied to the site root as is.
 
 ## Navigation
 

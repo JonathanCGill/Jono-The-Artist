@@ -34,6 +34,9 @@ plugins:
   - search:
       enabled: false
 
+hooks:
+  - hooks/sitemap_dates.py
+
 extra:
   generator: false
 
