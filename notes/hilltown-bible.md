@@ -156,15 +156,19 @@ Added by the Gazette:
   What the H series changed:
   - The brain: upgraded to Cerebrum Aeromechanicum, Neural Architecture
     Mk II (Sheet 5). The Mk I is the earlier bird brain coupled to FlightGPT
-    (the two FlightGPT sheets).
+    (the two FlightGPT sheets). The Mk I had limitations: it relied on
+    pidgin English (one bird, the pigeon, and it shows). The Mk II has a
+    range of birds in the mix. Captain Hale's "It just hasn't met a pigeon"
+    now reads both ways.
   - The engine: the High-Nutrition Bypass Propulsion Engine (HNBPE, drawn on
     the 2025 top profile) gives way to the High-Nutrition Bypass Propulsion
-    System (HNBPS, Detail A on Sheet 3).
+    System (HNBPS, Detail A on Sheet 3). The HNBPS delivers a tremendous
+    amount of power, eats less for it, and has fewer gas issues. Clive's
+    word for the last one is "emissions".
 
 ## Open questions
 
-- What else did the Mk I brain do differently, and why was it replaced?
-- What does the HNBPS do that the HNBPE did not?
+- Which birds are in the Mk II mix?
 
 ## Threads to pick up
 
