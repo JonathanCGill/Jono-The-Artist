@@ -153,10 +153,18 @@ Added by the Gazette:
   aircraft and the paintings are Chocolatus; the drawing set (V2.40) is the
   H series, Chocholatus. Officially the H stands for Hawk. Really it stands
   for Hooray: it worked. Clive will only ever say Hawk; Peg knows better.
+  What the H series changed:
+  - The brain: upgraded to Cerebrum Aeromechanicum, Neural Architecture
+    Mk II (Sheet 5). The Mk I is the earlier bird brain coupled to FlightGPT
+    (the two FlightGPT sheets).
+  - The engine: the High-Nutrition Bypass Propulsion Engine (HNBPE, drawn on
+    the 2025 top profile) gives way to the High-Nutrition Bypass Propulsion
+    System (HNBPS, Detail A on Sheet 3).
 
 ## Open questions
 
-- What did the H series change, apart from the H?
+- What else did the Mk I brain do differently, and why was it replaced?
+- What does the HNBPS do that the HNBPE did not?
 
 ## Threads to pick up
 
