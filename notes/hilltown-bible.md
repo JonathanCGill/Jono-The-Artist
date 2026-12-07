@@ -191,6 +191,7 @@ Added by the Gazette:
 
 ## Open questions
 
+None at present.
 
 ## Threads to pick up
 
