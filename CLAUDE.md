@@ -124,6 +124,12 @@ with a rule above, H3 as a kicker, ruled tables, figures with captions, and
 "Next in Hill Town" link are listed in the template; a new Hill Town page
 goes there and in `nav:`.
 
+`docs/Hilltown/gazette.md` is The Hill Town Gazette: fictional news, newest
+first, each entry an H2 headline, an H3 kicker (`<date> · <beat>`) and 150 to
+300 words tied to a painting or drawing it links to. The cast, fixed facts and
+open threads are in `notes/hilltown-bible.md`, which sits outside `docs/` and
+is never published. Check it before writing an entry and update it after.
+
 Display titles are sized so their longest word fits its column: the series and
 Hill Town templates set `--chars` to that word's length, and a word over eight
 characters puts the title on its own row.

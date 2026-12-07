@@ -17,6 +17,7 @@
   ('Hilltown/map/', '/Hilltown/map/', 'The Ordnance Map'),
   ('Hilltown/explore/', '/Hilltown/explore/', 'Explore the map'),
   ('Hilltown/htia/', '/Hilltown/htia/', 'Hill Town International Airport'),
+  ('Hilltown/gazette/', '/Hilltown/gazette/', 'The Gazette'),
 ] -%}
 {%- set ns = namespace(i=0) -%}
 {%- for u, href, label in pages %}{% if page.url == u %}{% set ns.i = loop.index0 %}{% endif %}{% endfor -%}
