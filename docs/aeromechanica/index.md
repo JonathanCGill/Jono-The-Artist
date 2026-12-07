@@ -19,7 +19,7 @@ models:
     title: "Cerebrum Aeromechanicum, Neural Architecture Mk II, 3D model"
     page: "/aeromechanica/cerebrum-aeromechanicum-3d.html"
 more:
-  - { label: "The drawings", name: "The Chocholatus drawing set", url: "/series/aeromechanica/#m-sheets-title" }
+  - { label: "The drawings", name: "The ChocHolatus drawing set", url: "/series/aeromechanica/#m-sheets-title" }
   - { label: "The series", name: "Aeromechanica", url: "/series/aeromechanica/" }
   - { label: "The story", name: "Aeromechanica", url: "/stories/Aeromechanica/" }
   - { label: "Where it was built", name: "Hill Town International Airport", url: "/Hilltown/htia/" }

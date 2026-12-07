@@ -42,7 +42,7 @@ release. Nothing has ever gone wrong in one. Polished, loyal, unreliable.
 Favourite words: landmark, sustainable, proud. The comedy is the gap between
 Clive and Peg's drawings.
 
-**Captain Sunita Hale, senior Chocholatus captain.** Trusts the bird over
+**Captain Sunita Hale, senior ChocHolatus captain.** Trusts the bird over
 FlightGPT and says so in incident reports that Clive edits. Flew the
 Comoverlay certification sorties. Dry. Line so far: "It just hasn't met a
 pigeon."
@@ -127,7 +127,7 @@ Airport and company (`docs/Hilltown/htia.md`, the Aeromechanica story):
 - Names in use: Aeromechanica Aircraft (historic), Aeromechanica PLC (the
   drawing set), the Aeromechanica Group (with Aeromechanik GmbH).
 - Aircraft: Avis Aeromechanica Chocolatus (the airliner, sister to the
-  Musculus); Chocholatus V2.40 (the drawing set; 53.28 m long, Rev A span
+  Musculus); ChocHolatus V2.40 (the drawing set; 53.28 m long, Rev A span
   120.96 m); Aeromechanica Musculus (flagship, double-decker, 500 seats,
   painted climbing out of Ringway at night). Early regional: 36 seats,
   200 miles, 220 knots.
@@ -149,9 +149,9 @@ Added by the Gazette:
   by the window has been kept free ever since. The Gazette (7 December 2026)
   has Bert say 1987 was the last thing worth chalking up, "and that was not
   an aircraft."
-- Chocolatus became Chocholatus when the H series was introduced. Earlier
+- Chocolatus became ChocHolatus (capital H, in mauve on the site) when the H series was introduced. Earlier
   aircraft and the paintings are Chocolatus; the drawing set (V2.40) is the
-  H series, Chocholatus. Officially the H stands for Hawk. Really it stands
+  H series, ChocHolatus. Officially the H stands for Hawk. Really it stands
   for Hooray: it worked. Clive will only ever say Hawk; Peg knows better.
   What the H series changed:
   - The brain: upgraded to Cerebrum Aeromechanicum, Neural Architecture

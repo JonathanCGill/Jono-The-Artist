@@ -10,7 +10,7 @@ description: "The Hill Town Gazette: fictional news from Hill Town, Moletown and
 
 ### 7 December 2026 · Aeromechanica
 
-Aeromechanica PLC announced on Monday that the Comoverlay Adviser has been certified for passenger service on the Chocholatus V2.40. The Adviser sits on top of the aircraft's new brain, [Cerebrum Aeromechanicum Mk II](/series/aeromechanica/#chocholatus-sheet-5), compares what the bird is doing with what it should be doing, and reports any difference to the flight deck.
+Aeromechanica PLC announced on Monday that the Comoverlay Adviser has been certified for passenger service on the ChocHolatus V2.40. The Adviser sits on top of the aircraft's new brain, [Cerebrum Aeromechanicum Mk II](/series/aeromechanica/#chocholatus-sheet-5), compares what the bird is doing with what it should be doing, and reports any difference to the flight deck.
 
 "This is a landmark day for safe, sustainable, cocoa-powered flight," said Clive Dunmore, Head of Corporate Communications. "Flight-critical traffic is now P0. Nothing that matters will ever again wait behind something that doesn't."
 
@@ -18,7 +18,7 @@ Asked what the Adviser does when it finds a difference, Mr Dunmore said it advis
 
 The certification papers, seen by the Gazette, run to 412 pages. The architecture itself was drawn by Peg Ollerton, Chief Draughtswoman, on a single A2 sheet. She declined to comment, beyond noting that the drawing came first and the paperwork second, "which is the right way round, and the last time it will be."
 
-Captain Sunita Hale, senior Chocholatus captain, flew the certification sorties. Her report records eleven occasions on which the Adviser found a difference between the bird and the flight plan. On all eleven the bird was right. "The Adviser was very clear each time," she said. "It is a good instrument. It just hasn't met a pigeon."
+Captain Sunita Hale, senior ChocHolatus captain, flew the certification sorties. Her report records eleven occasions on which the Adviser found a difference between the bird and the flight plan. On all eleven the bird was right. "The Adviser was very clear each time," she said. "It is a good instrument. It just hasn't met a pigeon."
 
 At the Clock Inn, landlord Bert Annable said the last thing worth chalking up was in 1987, and that was not an aircraft.
 

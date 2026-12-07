@@ -102,7 +102,9 @@ Each work has `title`, `slug` (the viewer's URL hash, unique per page), `src`
 story" only when it is set). An optional `sheets` list (same fields as a work,
 plus `view3d: { url, label }`) puts a drawing set above the works, headed by
 `sheets_title` and `sheets_lead`, with `works_title` then heading the works;
-Aeromechanica uses it for the Chocholatus sheets. Each sheet links to its model
+Aeromechanica uses it for the ChocHolatus sheets. ChocHolatus has a capital H, which the series
+and 3D templates and the viewer show in mauve (`.m-choch`); alt text, the
+catalogue and the CSV carry the capital without the colour. Each sheet links to its model
 on the 3D page, `docs/aeromechanica/index.md` (`template: model3d.html`), which
 holds both models (the Chocolatus and Cerebrum Aeromechanicum) as a `models`
 list. Sheets 1 to 4 link to `/aeromechanica/#view=top&livery=autumn` and so on
