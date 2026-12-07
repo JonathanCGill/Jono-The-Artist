@@ -1,17 +1,22 @@
 {#-
-  The "3D view" section: a ruled heading, an optional link to the model's own
-  page, and the model in a borderless iframe. Expects v ({ src, title, page })
-  from the including template's front matter. page, when set, is the site
-  page that carries the model with the header and the way back.
+  A 3D model section: a ruled heading, an optional lead and link to the
+  model's own page, and the model in a borderless iframe. Expects v
+  ({ src, title, id, heading, lead, page }); id and heading default to
+  m-3d-title and "3D view". page, when set, is where the model opens in a
+  tab of its own.
 -#}
-<section class="m-rule m-3d" aria-labelledby="m-3d-title">
+{%- set hid = v.id or 'm-3d-title' -%}
+<section class="m-rule m-3d" aria-labelledby="{{ hid }}">
   <div class="m-wrap">
     <div class="m-3d__head">
-      <h2 class="m-h2" id="m-3d-title">3D view</h2>
+      <h2 class="m-h2" id="{{ hid }}">{{ v.heading or '3D view' }}</h2>
       {%- if v.page %}
       <a class="m-3d__open" href="{{ v.page }}" target="_blank" rel="noopener">Open in its own tab →</a>
       {%- endif %}
     </div>
+    {%- if v.lead %}
+    <p class="m-3d__lead">{{ v.lead }}</p>
+    {%- endif %}
     <iframe class="m-3d__frame" src="{{ v.src }}" title="{{ v.title }}" loading="lazy"></iframe>
   </div>
 </section>

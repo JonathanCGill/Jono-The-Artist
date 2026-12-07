@@ -100,12 +100,16 @@ Each work has `title`, `slug` (the viewer's URL hash, unique per page), `src`
 (size · medium · support · year, taken from the catalogue) and optional
 `note` and `story` (root-absolute story URL; the viewer shows "Read the
 story" only when it is set). An optional `sheets` list (same fields as a work,
-plus `view3d: { view, livery, label }`) puts a drawing set above the works,
-headed by `sheets_title` and `sheets_lead`, with `works_title` then heading the
-works; Aeromechanica uses it for the Chocholatus sheets. Each sheet links to the
-3D model on the page at the matching view (`view`: q, top, front, side or low;
-`livery`: autumn or spring), which the model reads from its URL hash as
-`#view=top&livery=autumn`. A new sheet is one more entry in the list. The works count on the page is computed, but the
+plus `view3d: { url, label }`) puts a drawing set above the works, headed by
+`sheets_title` and `sheets_lead`, with `works_title` then heading the works;
+Aeromechanica uses it for the Chocholatus sheets. Each sheet links to its model
+on the 3D page, `docs/aeromechanica/index.md` (`template: model3d.html`), which
+holds both models (the Chocolatus and Cerebrum Aeromechanicum) as a `models`
+list. Sheets 1 to 4 link to `/aeromechanica/#view=top&livery=autumn` and so on
+(`view`: q, top, front, side or low; `livery`: autumn or spring): the page
+passes that hash to the first model, which turns to the view. Sheet 5 links
+to `#m-3d-cerebrum`. The series page itself carries no model, only a ruled
+"In 3D" row of links from `models3d`. A new sheet is one more entry in the list. The works count on the page is computed, but the
 counts on the home-page series doors are typed by hand and must be updated
 when a series changes. Aeromechanica is deliberately left off the home-page
 doors and reached from the header only.
