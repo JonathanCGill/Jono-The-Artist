@@ -93,7 +93,7 @@ visitors. Check this when adding a page.
 ## Series Pages
 
 `docs/series/<key>.md` carry `template: series.html` and no body. Everything
-is in the front matter: `name`, `blurb`, `next` (`{ name, url }`, in the order
+is in the front matter: `name`, optional `subtitle` (an H2 under the title), `blurb`, `next` (`{ name, url }`, in the order
 Rurban → Parareal → Watercolour → Aeromechanica → Rurban) and a `works` list.
 Each work has `title`, `slug` (the viewer's URL hash, unique per page), `src`
 (root-absolute, encoded), `w` and `h` (real pixel dimensions), `alt`, `meta`

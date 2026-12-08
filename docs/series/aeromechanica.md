@@ -3,6 +3,7 @@ template: series.html
 title: "Aeromechanica"
 description: "Aeromechanica: creatures fitted with the airframes of real aircraft, painted and drawn by Jonathan Gill."
 name: "Aeromechanica"
+subtitle: "We Push Physics to Its Leading and Bleeding Edge"
 blurb: "Creatures fitted with the airframes of real aircraft. A small war fought by birds, beetles and hornets, the Allied ones built at Hill Town and the Axis ones by Aeromechanik GmbH, and a cocoa-powered airliner built at Hill Town after the war. Half engineering, half nonsense, all impractical."
 see_also: { name: "See also: Hill Town, home of Hill Town International Airport, where Aeromechanica builds its aircraft", url: "/Hilltown/" }
 next: { name: "Rurban", url: "/series/rurban/" }
