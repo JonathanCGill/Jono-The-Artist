@@ -67,6 +67,18 @@ History shows that resistance can hold a technology back for a generation. Brita
 
 The difficulty with AI is that the capability that displaces jobs is the same capability that lowers the cost of creating new businesses. Restrictions aimed at the first will tend to hit the second. That is what makes the political loop dangerous: it can block the very recovery that would ease it.
 
+## Who Sets the Threshold
+
+The speed of displacement matters because of who it affects. AI is most likely to displace skilled, salaried professionals, many of whom carry significant financial commitments: mortgages, school fees, retirement plans. They are also more willing, and better able, to apply pressure through channels that governments and large institutions listen to.
+
+If companies adopt AI at the same time, as competition tends to make them do, job losses will be fast and concentrated. A significant minority of educated and determined people could organise into pressure groups and demand a response. In democracies, where governments need votes to stay in power, that pressure is hard to ignore. Where safety nets are thin, the stakes rise further. People run down their savings to protect their homes and lifestyles, and when the savings run out, patience runs out too. The likely result is not revolution but a change of government. Karl Polanyi described this pattern in 1944 as a "double movement": when markets disrupt society faster than it can adapt, society uses politics to protect itself.
+
+The economic angle reinforces the political one. The professionals AI displaces are also the customers who pay companies' fees and subscriptions. Each company that automates saves on its own costs, but the lost income is spread across every business these people buy from, so no single firm has a reason to stop. Lower prices and new markets may offset some of this, but not necessarily quickly.
+
+Governments face the same squeeze. In South Africa, fewer than a million taxpayers earning more than R750,000 a year contribute close to 60% of personal income tax, which is the largest single source of revenue. In the United States, the top quarter of earners pay about 86% of federal income tax, and in the UK the top half of taxpayers pay around 90% of income tax. South Africa's risk comes from a narrow base. In the UK and US it comes from breadth, because millions of exposed professionals sit in the bands that pay most of the tax. And where AI services are bought from foreign providers, the profits, and the tax on them, are often booked abroad. Governments could lose revenue just as demand for support rises. How large that loss would be depends on how many jobs go and how quickly, and nobody yet knows.
+
+This vicious circle could lead to pushback against AI, and against the companies that build and sell it, from the very people those companies depend on. That pushback could go one of two ways. It could act as a brake, through restrictions that also block the innovation needed for recovery. Or it could redirect AI. Daron Acemoglu and Simon Johnson argue in *Power and Progress* that the direction of technology is a choice, and that pressure from society has changed it before. Redirected, AI becomes a tool for learning and for extending human creativity, one that augments people rather than replaces them, and that drives the innovation needed to end the valley, for the benefit of all.
+
 ## Three Paths, Experienced Unevenly
 
 Figure 1 shows three broad paths.
@@ -142,6 +154,8 @@ The international picture is not one-directional.
 
 This suggests a fourth outcome alongside the three in Figure 1: a **dependent transition**. Employment stabilises, and may even grow, but most of the value, the infrastructure and the new industries sit abroad. It is neither recovery nor regression, and it may be the most likely outcome for many emerging economies.
 
+Some countries may go further and treat AI as critical infrastructure: something to be governed in-country, with public options alongside private providers. This is already beginning, with state-funded compute and national models such as India's IndiaAI Mission and the EU's AI "gigafactories". For countries with little capacity of their own, the cost is high, but so is the cost of having no alternative.
+
 ## The Civilisational Absorption Limit
 
 The idea that technology can outpace social adaptation is not new. William Ogburn described "cultural lag" in 1922, the delay between technological change and the institutions that adjust to it. Alvin Toffler's *Future Shock* (1970) argued that the rate of change itself could overwhelm people's capacity to adapt.
@@ -207,6 +221,7 @@ Perhaps the greatest challenge of the twenty-first century is not developing mor
 
 ## References
 
+- Acemoglu, D. and Johnson, S. (2023). *Power and Progress: Our Thousand-Year Struggle Over Technology and Prosperity*. PublicAffairs.
 - Acemoglu, D. and Restrepo, P. (2019). Automation and New Tasks: How Technology Displaces and Reinstates Labor. *Journal of Economic Perspectives*, 33(2), 3-30.
 - Acemoglu, D. and Restrepo, P. (2020). Robots and Jobs: Evidence from US Labor Markets. *Journal of Political Economy*, 128(6), 2188-2244.
 - Acemoglu, D., Manera, A. and Restrepo, P. (2020). Does the US Tax Code Favor Automation? *Brookings Papers on Economic Activity*, Spring 2020.
@@ -220,12 +235,17 @@ Perhaps the greatest challenge of the twenty-first century is not developing mor
 - Chang, H.-J. (2002). *Kicking Away the Ladder: Development Strategy in Historical Perspective*. Anthem Press.
 - David, P. A. (1990). The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox. *American Economic Review*, 80(2), 355-361.
 - Frey, C. B. (2019). *The Technology Trap: Capital, Labor, and Power in the Age of Automation*. Princeton University Press.
+- HM Revenue and Customs (2026). *Income Tax Liabilities Statistics*, tax year 2023 to 2024 to tax year 2026 to 2027.
 - Hargittai, E. (2002). Second-Level Digital Divide: Differences in People's Online Skills. *First Monday*, 7(4).
 - International Telecommunication Union (2025). *Measuring Digital Development: Facts and Figures 2025*.
 - Locomotives Act 1865 (28 & 29 Vict. c. 83); Highways and Locomotives (Amendment) Act 1878 (41 & 42 Vict. c. 77); Locomotives on Highways Act 1896 (59 & 60 Vict. c. 36). UK Parliament, legislation.gov.uk.
+- National Taxpayers Union Foundation (2026). *Who Pays Income Taxes? Tax Year 2023*, based on IRS Statistics of Income data.
+- National Treasury (2025). *Budget Review 2025*, on the distribution of personal income tax.
 - Ogburn, W. F. (1922). *Social Change with Respect to Culture and Original Nature*. B. W. Huebsch.
 - Perez, C. (2002). *Technological Revolutions and Financial Capital: The Dynamics of Bubbles and Golden Ages*. Edward Elgar.
+- Polanyi, K. (1944). *The Great Transformation*. Farrar & Rinehart.
 - Rodrik, D. (2016). Premature Deindustrialization. *Journal of Economic Growth*, 21(1), 1-33.
+- South African Revenue Service (2026). *Annual Report 2025/26*.
 - Synergy Research Group / TechInsights (2026). Cloud Infrastructure Services Market, Q3 2026 Update.
 - Tainter, J. A. (1988). *The Collapse of Complex Societies*. Cambridge University Press.
 - Toffler, A. (1970). *Future Shock*. Random House.
