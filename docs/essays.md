@@ -19,6 +19,20 @@ Personal essays, written to express my own opinions on things of concern or inte
 
 <div class="essay-card-content" markdown>
 
+### [The AI Displacement Valley: When Technology Outpaces Civilisation](essays/ai-displacement-valley.md)
+
+Jonathan Gill, December 2026
+
+On why eliminating jobs is faster than creating industries, how public resistance during the gap could slow the innovation needed to close it, and what happens if the next technology wave arrives first.
+
+</div>
+
+</div>
+
+<div class="essay-card" markdown>
+
+<div class="essay-card-content" markdown>
+
 ### [The Word, Free Will and the Destiny of Humanity](essays/the-word-free-will-and-the-destiny-of-humanity.md)
 
 Jonathan Gill, December 2026
