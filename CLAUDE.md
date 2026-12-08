@@ -22,7 +22,7 @@ There is no application code. The repository is content (Markdown, images), them
 .
 ├── mkdocs.yml              # Site config and nav
 ├── docs/                   # All site content
-│   ├── index.md            # Home (hero, statement, series doors, stories, banner)
+│   ├── index.md            # Home (hero, statement, series doors, stories, essays, banner)
 │   ├── series/             # One page per series; works listed in front matter
 │   │   └── rurban.md, parareal.md, watercolour.md, aeromechanica.md
 │   ├── collection.md       # The full collection: everything not on a series page
@@ -53,7 +53,7 @@ There is no application code. The repository is content (Markdown, images), them
 │   ├── hilltown.html       # Hill Town template: Modernist head, sub-nav, Markdown body in .m-page
 │   ├── headed.html         # Modernist head above a Markdown page: stories, essays, their indexes, About
 │   └── partials/
-│       ├── header.html     # "Jono" + series, Stories, About nav
+│       ├── header.html     # "Jono" + series, Hill Town, Stories, Essays, About nav
 │       └── logo.html       # Logo with real dimensions and meaningful alt text
 ├── hooks/
 │   └── sitemap_dates.py    # Sets sitemap <lastmod> from each page's last commit
@@ -248,7 +248,9 @@ section count low: a section that restates an earlier one should be merged into
 it, not kept for symmetry.
 
 Add new essays to the `essay-list` on `essays.md` as an `essay-card` with title,
-author and date, and a one-line summary, and add them to the `nav:` block.
+author and date, and a one-line summary, and add them to the `nav:` block. The
+home page's Essays section lists the three newest essays and a typed "All N
+essays" count: update both when an essay is added.
 
 ### Front matter
 
@@ -309,7 +311,7 @@ changes against both desktop and mobile.
   of the header rules in `site.css` and must be changed in step with it. The
   same file holds the site footer.
 - `overrides/partials/header.html` replaces the default Material header with
-  "Jono" and the nav: the four series, Stories and About, with the current one
+  "Jono" and the nav: the four series, Hill Town, Stories, Essays and About, with the current one
   marked `aria-current` (accent red). Search and repo source UI are deliberately
   omitted. It is the primary navigation alongside the footer links (Collection,
   Catalogue, Essays, Instagram, Facebook): the full-bleed pages have no sidebar,
