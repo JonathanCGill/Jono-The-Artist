@@ -1,7 +1,7 @@
 ---
 template: home.html
 description: >-
-  Acrylic and watercolour paintings by Jonathan Gill, mostly from the Western Cape. Browse the Rurban, Parareal, Watercolour and Aeromechanica series, and read the stories behind the work.
+  Acrylic and watercolour paintings by Jonathan Gill, mostly from the Western Cape. Browse the Rurban, Parareal, Watercolour and Aeromechanica series, read the stories behind the work, and essays on technology, trust and faith.
 ---
 
 <div class="m">
@@ -63,6 +63,21 @@ description: >-
       <a href="/stories/The%20Last%20Holiday/"><span class="m-storylist__num">01</span><span class="m-storylist__title">The Last Holiday</span><span class="m-storylist__arrow">→</span></a>
       <a href="/stories/The-Road-to-Know-Where/"><span class="m-storylist__num">02</span><span class="m-storylist__title">The Know Where Series</span><span class="m-storylist__arrow">→</span></a>
       <a href="/stories/The%20Reckoning/"><span class="m-storylist__num">03</span><span class="m-storylist__title">The Reckoning</span><span class="m-storylist__arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="essays" class="m-rule m-stories">
+  <div class="m-wrap m-stories__inner">
+    <div class="m-stories__intro">
+      <span class="m-kicker">Essays</span>
+      <h2 class="m-h2">On technology, trust, AI and faith.</h2>
+      <a class="m-stories__all" href="/essays/">All six essays →</a>
+    </div>
+    <div class="m-storylist">
+      <a href="/essays/ai-displacement-valley/"><span class="m-storylist__num">01</span><span class="m-storylist__title">The AI Displacement Valley</span><span class="m-storylist__arrow">→</span></a>
+      <a href="/essays/the-word-free-will-and-the-destiny-of-humanity/"><span class="m-storylist__num">02</span><span class="m-storylist__title">The Word, Free Will and the Destiny of Humanity</span><span class="m-storylist__arrow">→</span></a>
+      <a href="/essays/painting-with-a-critic/"><span class="m-storylist__num">03</span><span class="m-storylist__title">Painting with a Critic</span><span class="m-storylist__arrow">→</span></a>
     </div>
   </div>
 </section>
