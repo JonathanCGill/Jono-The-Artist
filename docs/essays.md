@@ -19,11 +19,11 @@ Personal essays, written to express my own opinions on things of concern or inte
 
 <div class="essay-card-content" markdown>
 
-### [The AI Displacement Valley: When Technology Outpaces Civilisation](essays/ai-displacement-valley.md)
+### [The AI Displacement Valley: Can Civilisation Adapt as Fast as Technology Advances?](essays/ai-displacement-valley.md)
 
 Jonathan Gill, December 2026
 
-On why eliminating jobs is faster than creating industries, how public resistance during the gap could slow the innovation needed to close it, and what happens if the next technology wave arrives first.
+On why eliminating jobs is faster than creating industries, how resistance during the gap could slow the innovation needed to close it, and why who owns the infrastructure decides who benefits.
 
 </div>
 
