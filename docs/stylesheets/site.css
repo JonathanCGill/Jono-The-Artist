@@ -217,6 +217,10 @@ body {
 .m-head__title--long {
   grid-column: 1 / -1;
 }
+.m-head__sub {
+  max-width: 24ch;
+  text-wrap: balance;
+}
 .m-head__title .m-display {
   --fs: clamp(48px, 9vw, 136px);
   font-size: min(var(--fs), calc(100cqi / (var(--chars, 6) * 0.78)));

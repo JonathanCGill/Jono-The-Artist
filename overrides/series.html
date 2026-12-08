@@ -3,7 +3,8 @@
   src, w, h, alt, meta, note, story) and are rendered as a ruled grid. Each
   work opens the full-screen viewer (javascripts/viewer.js), which reads the
   same list from the JSON block at the foot of the page. An optional
-  see_also ({ name, url }) adds a link after the blurb, and an optional
+  see_also ({ name, url }) adds a link after the blurb, an optional subtitle
+  adds an H2 under the title, and an optional
   models3d (a list of { label, name, url }) adds a ruled "In 3D" row of
   links below the works. An optional sheets list (the same fields as a work,
   plus view3d { url, label }) adds a drawing
@@ -27,6 +28,9 @@
     <div class="m-head__title{% if w > 8 %} m-head__title--long{% endif %}" style="--chars: {{ w }}">
       <span class="m-kicker">Series · {{ all | length }} works</span>
       <h1 class="m-display">{{ m.name }}</h1>
+      {%- if m.subtitle %}
+      <h2 class="m-h2 m-head__sub">{{ m.subtitle }}</h2>
+      {%- endif %}
     </div>
     <p class="m-lead">{{ m.blurb }}{% if m.see_also %} <a href="{{ m.see_also.url }}">{{ m.see_also.name }} →</a>{% endif %}</p>
   </section>
