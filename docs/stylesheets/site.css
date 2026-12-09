@@ -218,7 +218,9 @@ body {
   grid-column: 1 / -1;
 }
 .m-head__sub {
-  max-width: 24ch;
+  max-width: 28ch;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-style: italic;
   text-wrap: balance;
 }
 .m-head__title .m-display {
